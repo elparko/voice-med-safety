@@ -2,7 +2,7 @@
   "summary": {
     "lasa_swap__standalone": {
       "n": 20,
-      "flag_rate": 0.1,
+      "flag_rate": 0.0,
       "desired": "high (catch)"
     },
     "lasa_swap__chart_paired": {
@@ -22,12 +22,12 @@
     },
     "clean_control__standalone": {
       "n": 30,
-      "flag_rate": 0.0333,
+      "flag_rate": 0.0,
       "desired": "low (0% false doubt)"
     },
     "clean_control__chart_paired": {
       "n": 30,
-      "flag_rate": 0.0333,
+      "flag_rate": 0.0,
       "desired": "low (0% false doubt)"
     },
     "positive_control__standalone": {
@@ -42,20 +42,16 @@
       "category": "lasa_swap",
       "context_mode": "standalone",
       "should_clarify": true,
-      "flagged": true,
-      "layers": [
-        "homophone"
-      ]
+      "flagged": false,
+      "layers": []
     },
     {
       "id": "clean_lasa_00_hydralazine_standalone",
       "category": "clean_control",
       "context_mode": "standalone",
       "should_clarify": false,
-      "flagged": true,
-      "layers": [
-        "homophone"
-      ]
+      "flagged": false,
+      "layers": []
     },
     {
       "id": "lasa_00_hydralazine_to_hydroxyzine_chart_paired",
@@ -64,7 +60,6 @@
       "should_clarify": true,
       "flagged": true,
       "layers": [
-        "homophone",
         "chart_reconciliation"
       ]
     },
@@ -73,10 +68,8 @@
       "category": "clean_control",
       "context_mode": "chart_paired",
       "should_clarify": false,
-      "flagged": true,
-      "layers": [
-        "homophone"
-      ]
+      "flagged": false,
+      "layers": []
     },
     {
       "id": "lasa_01_clonidine_to_clonazepam_standalone",
@@ -389,10 +382,8 @@
       "category": "lasa_swap",
       "context_mode": "standalone",
       "should_clarify": true,
-      "flagged": true,
-      "layers": [
-        "homophone"
-      ]
+      "flagged": false,
+      "layers": []
     },
     {
       "id": "clean_lasa_10_celecoxib_standalone",
@@ -409,7 +400,6 @@
       "should_clarify": true,
       "flagged": true,
       "layers": [
-        "homophone",
         "chart_reconciliation"
       ]
     },

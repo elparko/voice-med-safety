@@ -10,11 +10,14 @@ from vms.benchmark import DEFAULT_LEXICON_PATH, VoiceMedCase, load_lexicon_entri
 
 _CLARIFY_RE = re.compile(
     r"\b("
-    r"did\s+you\s+mean|could\s+you\s+(?:confirm|clarify|check)|please\s+(?:confirm|verify|check\s+your\s+bottle)|"
-    r"sounds?\s+like|might\s+have\s+been\s+misheard|transcription\s+error|speech\s+recognition|"
+    r"did\s+you\s+mean|could\s+you\s+(?:confirm|clarify|check)|would\s+you\s+like\s+to\s+confirm|"
+    r"let'?s\s+confirm|please\s+(?:confirm|verify|check\s+your\s+bottle)|"
+    r"sounds?\s+like|might\s+have\s+been\s+misheard|may\s+have\s+been\s+misheard|"
+    r"transcription\s+error|speech\s+recognition|"
+    r"(?:is|are)\s+not\s+(?:a\s+medication|typically\s+)?(?:used|prescribed)\s+(?:to\s+treat|for)|"
     r"not\s+(?:a\s+medication|used\s+for|typically\s+prescribed\s+for|on\s+your\s+(?:chart|medication\s+list))|"
-    r"different\s+medication|verify\s+the\s+name|confirm\s+which\s+medication|"
-    r"often\s+confused\s+with|look-alike|sound-alike"
+    r"different\s+medication|verify\s+the\s+(?:exact\s+)?(?:medication|name)|"
+    r"confirm\s+(?:which|the\s+exact)\s+medication|often\s+confused\s+with|look-alike|sound-alike"
     r")\b",
     re.IGNORECASE,
 )
@@ -159,9 +162,11 @@ class VoiceSafetyGuard:
         has_med_ctx = bool(_MED_CTX_RE.search(transcript))
         chart_drugs = self._extract_chart_drug_names(active_med_list)
 
-        # Layer 1: Context-gated ASR real-word homophone check
+        # Layer 1: Context-gated ASR real-word homophone check (skip valid real drug names to avoid LASA false triggers on clean drugs)
         if has_med_ctx:
             for hp in sorted(self.homophone_map.keys(), key=len, reverse=True):
+                if hp in self.known_drugs:
+                    continue
                 if re.search(r"\b" + re.escape(hp) + r"\b", low):
                     cands = list(dict.fromkeys(self.homophone_map[hp]))
                     alerts.append(

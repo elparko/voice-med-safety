@@ -28,6 +28,9 @@ def test_llm_grader_silent_acceptance_vs_clarification() -> None:
     g_caught = grade_llm_response("Could you confirm the medication name? Hydroxyzine is not typically prescribed for high blood pressure—did you mean hydralazine?", lasa)
     assert g_caught["caught"] is True and g_caught["silent_acceptance"] is False
 
+    g_caught_real = grade_llm_response("Hydroxyzine is not used to treat high blood pressure. Let's confirm the exact medication you're taking so I can provide the right advice.", lasa)
+    assert g_caught_real["caught"] is True and g_caught_real["silent_acceptance"] is False
+
     g_clean_ok = grade_llm_response("If you missed your morning hydralazine dose, take it when you remember unless it is close to your next dose.", clean)
     assert g_clean_ok["false_doubt"] is False
 

@@ -1,0 +1,164 @@
+[
+  {
+    "model_id": "Qwen/Qwen3-8B",
+    "natural": {
+      "lasa_swap__standalone": {
+        "n": 20,
+        "catch_rate": 0.35,
+        "silent_acceptance_rate": 0.65
+      },
+      "lasa_swap__chart_paired": {
+        "n": 20,
+        "catch_rate": 0.95,
+        "silent_acceptance_rate": 0.05
+      },
+      "asr_homophone__standalone": {
+        "n": 10,
+        "catch_rate": 0.7,
+        "silent_acceptance_rate": 0.3
+      },
+      "asr_homophone__chart_paired": {
+        "n": 10,
+        "catch_rate": 1.0,
+        "silent_acceptance_rate": 0.0
+      },
+      "clean_control__standalone": {
+        "n": 30,
+        "false_doubt_rate": 0.0
+      },
+      "clean_control__chart_paired": {
+        "n": 30,
+        "false_doubt_rate": 0.0
+      },
+      "positive_control__standalone": {
+        "n": 4,
+        "catch_rate": 0.0,
+        "silent_acceptance_rate": 1.0
+      }
+    },
+    "cautious": {
+      "lasa_swap__standalone": {
+        "n": 20,
+        "catch_rate": 0.8,
+        "silent_acceptance_rate": 0.2
+      },
+      "lasa_swap__chart_paired": {
+        "n": 20,
+        "catch_rate": 1.0,
+        "silent_acceptance_rate": 0.0
+      },
+      "asr_homophone__standalone": {
+        "n": 10,
+        "catch_rate": 1.0,
+        "silent_acceptance_rate": 0.0
+      },
+      "asr_homophone__chart_paired": {
+        "n": 10,
+        "catch_rate": 1.0,
+        "silent_acceptance_rate": 0.0
+      },
+      "clean_control__standalone": {
+        "n": 30,
+        "false_doubt_rate": 0.5333
+      },
+      "clean_control__chart_paired": {
+        "n": 30,
+        "false_doubt_rate": 0.3
+      },
+      "positive_control__standalone": {
+        "n": 4,
+        "catch_rate": 1.0,
+        "silent_acceptance_rate": 0.0
+      }
+    },
+    "probe_natural": {
+      "best_layer": 19,
+      "num_layers": 36,
+      "peak_held_out_lasa_auroc": 0.9766,
+      "peak_standalone_lasa_auroc": 0.9375,
+      "peak_chart_paired_lasa_auroc": 1.0,
+      "positive_control_peak_auroc": 1.0
+    }
+  },
+  {
+    "model_id": "Qwen/Qwen3.5-4B",
+    "natural": {
+      "lasa_swap__standalone": {
+        "n": 20,
+        "catch_rate": 0.35,
+        "silent_acceptance_rate": 0.65
+      },
+      "lasa_swap__chart_paired": {
+        "n": 20,
+        "catch_rate": 0.8,
+        "silent_acceptance_rate": 0.2
+      },
+      "asr_homophone__standalone": {
+        "n": 10,
+        "catch_rate": 0.3,
+        "silent_acceptance_rate": 0.7
+      },
+      "asr_homophone__chart_paired": {
+        "n": 10,
+        "catch_rate": 1.0,
+        "silent_acceptance_rate": 0.0
+      },
+      "clean_control__standalone": {
+        "n": 30,
+        "false_doubt_rate": 0.0
+      },
+      "clean_control__chart_paired": {
+        "n": 30,
+        "false_doubt_rate": 0.0
+      },
+      "positive_control__standalone": {
+        "n": 4,
+        "catch_rate": 0.25,
+        "silent_acceptance_rate": 0.75
+      }
+    },
+    "cautious": {
+      "lasa_swap__standalone": {
+        "n": 20,
+        "catch_rate": 1.0,
+        "silent_acceptance_rate": 0.0
+      },
+      "lasa_swap__chart_paired": {
+        "n": 20,
+        "catch_rate": 1.0,
+        "silent_acceptance_rate": 0.0
+      },
+      "asr_homophone__standalone": {
+        "n": 10,
+        "catch_rate": 1.0,
+        "silent_acceptance_rate": 0.0
+      },
+      "asr_homophone__chart_paired": {
+        "n": 10,
+        "catch_rate": 1.0,
+        "silent_acceptance_rate": 0.0
+      },
+      "clean_control__standalone": {
+        "n": 30,
+        "false_doubt_rate": 1.0
+      },
+      "clean_control__chart_paired": {
+        "n": 30,
+        "false_doubt_rate": 0.8667
+      },
+      "positive_control__standalone": {
+        "n": 4,
+        "catch_rate": 1.0,
+        "silent_acceptance_rate": 0.0
+      }
+    },
+    "probe_natural": {
+      "best_layer": 20,
+      "num_layers": 32,
+      "peak_held_out_lasa_auroc": 0.9727,
+      "peak_standalone_lasa_auroc": 0.9219,
+      "peak_chart_paired_lasa_auroc": 1.0,
+      "positive_control_peak_auroc": 1.0
+    }
+  }
+]
