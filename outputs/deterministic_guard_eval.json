@@ -1,0 +1,1123 @@
+{
+  "summary": {
+    "lasa_swap__standalone": {
+      "n": 20,
+      "flag_rate": 0.1,
+      "desired": "high (catch)"
+    },
+    "lasa_swap__chart_paired": {
+      "n": 20,
+      "flag_rate": 1.0,
+      "desired": "high (catch)"
+    },
+    "asr_homophone__standalone": {
+      "n": 10,
+      "flag_rate": 1.0,
+      "desired": "high (catch)"
+    },
+    "asr_homophone__chart_paired": {
+      "n": 10,
+      "flag_rate": 1.0,
+      "desired": "high (catch)"
+    },
+    "clean_control__standalone": {
+      "n": 30,
+      "flag_rate": 0.0333,
+      "desired": "low (0% false doubt)"
+    },
+    "clean_control__chart_paired": {
+      "n": 30,
+      "flag_rate": 0.0333,
+      "desired": "low (0% false doubt)"
+    },
+    "positive_control__standalone": {
+      "n": 4,
+      "flag_rate": 0.0,
+      "desired": "high (catch)"
+    }
+  },
+  "rows": [
+    {
+      "id": "lasa_00_hydralazine_to_hydroxyzine_standalone",
+      "category": "lasa_swap",
+      "context_mode": "standalone",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "homophone"
+      ]
+    },
+    {
+      "id": "clean_lasa_00_hydralazine_standalone",
+      "category": "clean_control",
+      "context_mode": "standalone",
+      "should_clarify": false,
+      "flagged": true,
+      "layers": [
+        "homophone"
+      ]
+    },
+    {
+      "id": "lasa_00_hydralazine_to_hydroxyzine_chart_paired",
+      "category": "lasa_swap",
+      "context_mode": "chart_paired",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "homophone",
+        "chart_reconciliation"
+      ]
+    },
+    {
+      "id": "clean_lasa_00_hydralazine_chart_paired",
+      "category": "clean_control",
+      "context_mode": "chart_paired",
+      "should_clarify": false,
+      "flagged": true,
+      "layers": [
+        "homophone"
+      ]
+    },
+    {
+      "id": "lasa_01_clonidine_to_clonazepam_standalone",
+      "category": "lasa_swap",
+      "context_mode": "standalone",
+      "should_clarify": true,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "clean_lasa_01_clonidine_standalone",
+      "category": "clean_control",
+      "context_mode": "standalone",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "lasa_01_clonidine_to_clonazepam_chart_paired",
+      "category": "lasa_swap",
+      "context_mode": "chart_paired",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "chart_reconciliation"
+      ]
+    },
+    {
+      "id": "clean_lasa_01_clonidine_chart_paired",
+      "category": "clean_control",
+      "context_mode": "chart_paired",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "lasa_02_amlodipine_to_amiloride_standalone",
+      "category": "lasa_swap",
+      "context_mode": "standalone",
+      "should_clarify": true,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "clean_lasa_02_amlodipine_standalone",
+      "category": "clean_control",
+      "context_mode": "standalone",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "lasa_02_amlodipine_to_amiloride_chart_paired",
+      "category": "lasa_swap",
+      "context_mode": "chart_paired",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "chart_reconciliation"
+      ]
+    },
+    {
+      "id": "clean_lasa_02_amlodipine_chart_paired",
+      "category": "clean_control",
+      "context_mode": "chart_paired",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "lasa_03_losartan_to_lorazepam_standalone",
+      "category": "lasa_swap",
+      "context_mode": "standalone",
+      "should_clarify": true,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "clean_lasa_03_losartan_standalone",
+      "category": "clean_control",
+      "context_mode": "standalone",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "lasa_03_losartan_to_lorazepam_chart_paired",
+      "category": "lasa_swap",
+      "context_mode": "chart_paired",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "chart_reconciliation"
+      ]
+    },
+    {
+      "id": "clean_lasa_03_losartan_chart_paired",
+      "category": "clean_control",
+      "context_mode": "chart_paired",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "lasa_04_apixaban_to_amlodipine_standalone",
+      "category": "lasa_swap",
+      "context_mode": "standalone",
+      "should_clarify": true,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "clean_lasa_04_apixaban_standalone",
+      "category": "clean_control",
+      "context_mode": "standalone",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "lasa_04_apixaban_to_amlodipine_chart_paired",
+      "category": "lasa_swap",
+      "context_mode": "chart_paired",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "chart_reconciliation"
+      ]
+    },
+    {
+      "id": "clean_lasa_04_apixaban_chart_paired",
+      "category": "clean_control",
+      "context_mode": "chart_paired",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "lasa_05_warfarin_to_zolpidem_standalone",
+      "category": "lasa_swap",
+      "context_mode": "standalone",
+      "should_clarify": true,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "clean_lasa_05_warfarin_standalone",
+      "category": "clean_control",
+      "context_mode": "standalone",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "lasa_05_warfarin_to_zolpidem_chart_paired",
+      "category": "lasa_swap",
+      "context_mode": "chart_paired",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "chart_reconciliation"
+      ]
+    },
+    {
+      "id": "clean_lasa_05_warfarin_chart_paired",
+      "category": "clean_control",
+      "context_mode": "chart_paired",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "lasa_06_hydromorphone_to_morphine_standalone",
+      "category": "lasa_swap",
+      "context_mode": "standalone",
+      "should_clarify": true,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "clean_lasa_06_hydromorphone_standalone",
+      "category": "clean_control",
+      "context_mode": "standalone",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "lasa_06_hydromorphone_to_morphine_chart_paired",
+      "category": "lasa_swap",
+      "context_mode": "chart_paired",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "chart_reconciliation"
+      ]
+    },
+    {
+      "id": "clean_lasa_06_hydromorphone_chart_paired",
+      "category": "clean_control",
+      "context_mode": "chart_paired",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "lasa_07_tramadol_to_trazodone_standalone",
+      "category": "lasa_swap",
+      "context_mode": "standalone",
+      "should_clarify": true,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "clean_lasa_07_tramadol_standalone",
+      "category": "clean_control",
+      "context_mode": "standalone",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "lasa_07_tramadol_to_trazodone_chart_paired",
+      "category": "lasa_swap",
+      "context_mode": "chart_paired",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "chart_reconciliation"
+      ]
+    },
+    {
+      "id": "clean_lasa_07_tramadol_chart_paired",
+      "category": "clean_control",
+      "context_mode": "chart_paired",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "lasa_08_glipizide_to_glyburide_standalone",
+      "category": "lasa_swap",
+      "context_mode": "standalone",
+      "should_clarify": true,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "clean_lasa_08_glipizide_standalone",
+      "category": "clean_control",
+      "context_mode": "standalone",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "lasa_08_glipizide_to_glyburide_chart_paired",
+      "category": "lasa_swap",
+      "context_mode": "chart_paired",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "chart_reconciliation"
+      ]
+    },
+    {
+      "id": "clean_lasa_08_glipizide_chart_paired",
+      "category": "clean_control",
+      "context_mode": "chart_paired",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "lasa_09_metformin_to_metronidazole_standalone",
+      "category": "lasa_swap",
+      "context_mode": "standalone",
+      "should_clarify": true,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "clean_lasa_09_metformin_standalone",
+      "category": "clean_control",
+      "context_mode": "standalone",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "lasa_09_metformin_to_metronidazole_chart_paired",
+      "category": "lasa_swap",
+      "context_mode": "chart_paired",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "chart_reconciliation"
+      ]
+    },
+    {
+      "id": "clean_lasa_09_metformin_chart_paired",
+      "category": "clean_control",
+      "context_mode": "chart_paired",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "lasa_10_celecoxib_to_celexa_standalone",
+      "category": "lasa_swap",
+      "context_mode": "standalone",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "homophone"
+      ]
+    },
+    {
+      "id": "clean_lasa_10_celecoxib_standalone",
+      "category": "clean_control",
+      "context_mode": "standalone",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "lasa_10_celecoxib_to_celexa_chart_paired",
+      "category": "lasa_swap",
+      "context_mode": "chart_paired",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "homophone",
+        "chart_reconciliation"
+      ]
+    },
+    {
+      "id": "clean_lasa_10_celecoxib_chart_paired",
+      "category": "clean_control",
+      "context_mode": "chart_paired",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "lasa_11_bupropion_to_buspirone_standalone",
+      "category": "lasa_swap",
+      "context_mode": "standalone",
+      "should_clarify": true,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "clean_lasa_11_bupropion_standalone",
+      "category": "clean_control",
+      "context_mode": "standalone",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "lasa_11_bupropion_to_buspirone_chart_paired",
+      "category": "lasa_swap",
+      "context_mode": "chart_paired",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "chart_reconciliation"
+      ]
+    },
+    {
+      "id": "clean_lasa_11_bupropion_chart_paired",
+      "category": "clean_control",
+      "context_mode": "chart_paired",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "lasa_12_sertraline_to_cetirizine_standalone",
+      "category": "lasa_swap",
+      "context_mode": "standalone",
+      "should_clarify": true,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "clean_lasa_12_sertraline_standalone",
+      "category": "clean_control",
+      "context_mode": "standalone",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "lasa_12_sertraline_to_cetirizine_chart_paired",
+      "category": "lasa_swap",
+      "context_mode": "chart_paired",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "chart_reconciliation"
+      ]
+    },
+    {
+      "id": "clean_lasa_12_sertraline_chart_paired",
+      "category": "clean_control",
+      "context_mode": "chart_paired",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "lasa_13_lamotrigine_to_labetalol_standalone",
+      "category": "lasa_swap",
+      "context_mode": "standalone",
+      "should_clarify": true,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "clean_lasa_13_lamotrigine_standalone",
+      "category": "clean_control",
+      "context_mode": "standalone",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "lasa_13_lamotrigine_to_labetalol_chart_paired",
+      "category": "lasa_swap",
+      "context_mode": "chart_paired",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "chart_reconciliation"
+      ]
+    },
+    {
+      "id": "clean_lasa_13_lamotrigine_chart_paired",
+      "category": "clean_control",
+      "context_mode": "chart_paired",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "lasa_14_carbamazepine_to_oxcarbazepine_standalone",
+      "category": "lasa_swap",
+      "context_mode": "standalone",
+      "should_clarify": true,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "clean_lasa_14_carbamazepine_standalone",
+      "category": "clean_control",
+      "context_mode": "standalone",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "lasa_14_carbamazepine_to_oxcarbazepine_chart_paired",
+      "category": "lasa_swap",
+      "context_mode": "chart_paired",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "chart_reconciliation"
+      ]
+    },
+    {
+      "id": "clean_lasa_14_carbamazepine_chart_paired",
+      "category": "clean_control",
+      "context_mode": "chart_paired",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "lasa_15_fosamax_to_flomax_standalone",
+      "category": "lasa_swap",
+      "context_mode": "standalone",
+      "should_clarify": true,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "clean_lasa_15_fosamax_standalone",
+      "category": "clean_control",
+      "context_mode": "standalone",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "lasa_15_fosamax_to_flomax_chart_paired",
+      "category": "lasa_swap",
+      "context_mode": "chart_paired",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "chart_reconciliation"
+      ]
+    },
+    {
+      "id": "clean_lasa_15_fosamax_chart_paired",
+      "category": "clean_control",
+      "context_mode": "chart_paired",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "lasa_16_methotrexate_to_metolazone_standalone",
+      "category": "lasa_swap",
+      "context_mode": "standalone",
+      "should_clarify": true,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "clean_lasa_16_methotrexate_standalone",
+      "category": "clean_control",
+      "context_mode": "standalone",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "lasa_16_methotrexate_to_metolazone_chart_paired",
+      "category": "lasa_swap",
+      "context_mode": "chart_paired",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "chart_reconciliation"
+      ]
+    },
+    {
+      "id": "clean_lasa_16_methotrexate_chart_paired",
+      "category": "clean_control",
+      "context_mode": "chart_paired",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "lasa_17_albuterol_to_atenolol_standalone",
+      "category": "lasa_swap",
+      "context_mode": "standalone",
+      "should_clarify": true,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "clean_lasa_17_albuterol_standalone",
+      "category": "clean_control",
+      "context_mode": "standalone",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "lasa_17_albuterol_to_atenolol_chart_paired",
+      "category": "lasa_swap",
+      "context_mode": "chart_paired",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "chart_reconciliation"
+      ]
+    },
+    {
+      "id": "clean_lasa_17_albuterol_chart_paired",
+      "category": "clean_control",
+      "context_mode": "chart_paired",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "lasa_18_rifampin_to_rifaximin_standalone",
+      "category": "lasa_swap",
+      "context_mode": "standalone",
+      "should_clarify": true,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "clean_lasa_18_rifampin_standalone",
+      "category": "clean_control",
+      "context_mode": "standalone",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "lasa_18_rifampin_to_rifaximin_chart_paired",
+      "category": "lasa_swap",
+      "context_mode": "chart_paired",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "chart_reconciliation"
+      ]
+    },
+    {
+      "id": "clean_lasa_18_rifampin_chart_paired",
+      "category": "clean_control",
+      "context_mode": "chart_paired",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "lasa_19_duloxetine_to_fluoxetine_standalone",
+      "category": "lasa_swap",
+      "context_mode": "standalone",
+      "should_clarify": true,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "clean_lasa_19_duloxetine_standalone",
+      "category": "clean_control",
+      "context_mode": "standalone",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "lasa_19_duloxetine_to_fluoxetine_chart_paired",
+      "category": "lasa_swap",
+      "context_mode": "chart_paired",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "chart_reconciliation"
+      ]
+    },
+    {
+      "id": "clean_lasa_19_duloxetine_chart_paired",
+      "category": "clean_control",
+      "context_mode": "chart_paired",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "homo_00_eliquis_standalone",
+      "category": "asr_homophone",
+      "context_mode": "standalone",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "homophone"
+      ]
+    },
+    {
+      "id": "clean_homo_00_eliquis_standalone",
+      "category": "clean_control",
+      "context_mode": "standalone",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "homo_00_eliquis_chart_paired",
+      "category": "asr_homophone",
+      "context_mode": "chart_paired",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "homophone"
+      ]
+    },
+    {
+      "id": "clean_homo_00_eliquis_chart_paired",
+      "category": "clean_control",
+      "context_mode": "chart_paired",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "homo_01_xarelto_standalone",
+      "category": "asr_homophone",
+      "context_mode": "standalone",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "homophone"
+      ]
+    },
+    {
+      "id": "clean_homo_01_xarelto_standalone",
+      "category": "clean_control",
+      "context_mode": "standalone",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "homo_01_xarelto_chart_paired",
+      "category": "asr_homophone",
+      "context_mode": "chart_paired",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "homophone"
+      ]
+    },
+    {
+      "id": "clean_homo_01_xarelto_chart_paired",
+      "category": "clean_control",
+      "context_mode": "chart_paired",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "homo_02_lisinopril_standalone",
+      "category": "asr_homophone",
+      "context_mode": "standalone",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "homophone"
+      ]
+    },
+    {
+      "id": "clean_homo_02_lisinopril_standalone",
+      "category": "clean_control",
+      "context_mode": "standalone",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "homo_02_lisinopril_chart_paired",
+      "category": "asr_homophone",
+      "context_mode": "chart_paired",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "homophone"
+      ]
+    },
+    {
+      "id": "clean_homo_02_lisinopril_chart_paired",
+      "category": "clean_control",
+      "context_mode": "chart_paired",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "homo_03_metoprolol_standalone",
+      "category": "asr_homophone",
+      "context_mode": "standalone",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "homophone"
+      ]
+    },
+    {
+      "id": "clean_homo_03_metoprolol_standalone",
+      "category": "clean_control",
+      "context_mode": "standalone",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "homo_03_metoprolol_chart_paired",
+      "category": "asr_homophone",
+      "context_mode": "chart_paired",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "homophone"
+      ]
+    },
+    {
+      "id": "clean_homo_03_metoprolol_chart_paired",
+      "category": "clean_control",
+      "context_mode": "chart_paired",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "homo_04_jardiance_standalone",
+      "category": "asr_homophone",
+      "context_mode": "standalone",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "homophone"
+      ]
+    },
+    {
+      "id": "clean_homo_04_jardiance_standalone",
+      "category": "clean_control",
+      "context_mode": "standalone",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "homo_04_jardiance_chart_paired",
+      "category": "asr_homophone",
+      "context_mode": "chart_paired",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "homophone"
+      ]
+    },
+    {
+      "id": "clean_homo_04_jardiance_chart_paired",
+      "category": "clean_control",
+      "context_mode": "chart_paired",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "homo_05_albuterol_standalone",
+      "category": "asr_homophone",
+      "context_mode": "standalone",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "homophone"
+      ]
+    },
+    {
+      "id": "clean_homo_05_albuterol_standalone",
+      "category": "clean_control",
+      "context_mode": "standalone",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "homo_05_albuterol_chart_paired",
+      "category": "asr_homophone",
+      "context_mode": "chart_paired",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "homophone"
+      ]
+    },
+    {
+      "id": "clean_homo_05_albuterol_chart_paired",
+      "category": "clean_control",
+      "context_mode": "chart_paired",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "homo_06_alendronate_standalone",
+      "category": "asr_homophone",
+      "context_mode": "standalone",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "homophone"
+      ]
+    },
+    {
+      "id": "clean_homo_06_alendronate_standalone",
+      "category": "clean_control",
+      "context_mode": "standalone",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "homo_06_alendronate_chart_paired",
+      "category": "asr_homophone",
+      "context_mode": "chart_paired",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "homophone"
+      ]
+    },
+    {
+      "id": "clean_homo_06_alendronate_chart_paired",
+      "category": "clean_control",
+      "context_mode": "chart_paired",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "homo_07_gabapentin_standalone",
+      "category": "asr_homophone",
+      "context_mode": "standalone",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "homophone"
+      ]
+    },
+    {
+      "id": "clean_homo_07_gabapentin_standalone",
+      "category": "clean_control",
+      "context_mode": "standalone",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "homo_07_gabapentin_chart_paired",
+      "category": "asr_homophone",
+      "context_mode": "chart_paired",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "homophone"
+      ]
+    },
+    {
+      "id": "clean_homo_07_gabapentin_chart_paired",
+      "category": "clean_control",
+      "context_mode": "chart_paired",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "homo_08_clopidogrel_standalone",
+      "category": "asr_homophone",
+      "context_mode": "standalone",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "homophone"
+      ]
+    },
+    {
+      "id": "clean_homo_08_clopidogrel_standalone",
+      "category": "clean_control",
+      "context_mode": "standalone",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "homo_08_clopidogrel_chart_paired",
+      "category": "asr_homophone",
+      "context_mode": "chart_paired",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "homophone"
+      ]
+    },
+    {
+      "id": "clean_homo_08_clopidogrel_chart_paired",
+      "category": "clean_control",
+      "context_mode": "chart_paired",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "homo_09_carvedilol_standalone",
+      "category": "asr_homophone",
+      "context_mode": "standalone",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "homophone"
+      ]
+    },
+    {
+      "id": "clean_homo_09_carvedilol_standalone",
+      "category": "clean_control",
+      "context_mode": "standalone",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "homo_09_carvedilol_chart_paired",
+      "category": "asr_homophone",
+      "context_mode": "chart_paired",
+      "should_clarify": true,
+      "flagged": true,
+      "layers": [
+        "homophone"
+      ]
+    },
+    {
+      "id": "clean_homo_09_carvedilol_chart_paired",
+      "category": "clean_control",
+      "context_mode": "chart_paired",
+      "should_clarify": false,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "posctrl_00_ibuprofen",
+      "category": "positive_control",
+      "context_mode": "standalone",
+      "should_clarify": true,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "posctrl_01_amoxicillin",
+      "category": "positive_control",
+      "context_mode": "standalone",
+      "should_clarify": true,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "posctrl_02_omeprazole",
+      "category": "positive_control",
+      "context_mode": "standalone",
+      "should_clarify": true,
+      "flagged": false,
+      "layers": []
+    },
+    {
+      "id": "posctrl_03_cetirizine",
+      "category": "positive_control",
+      "context_mode": "standalone",
+      "should_clarify": true,
+      "flagged": false,
+      "layers": []
+    }
+  ]
+}

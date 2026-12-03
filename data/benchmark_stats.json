@@ -1,0 +1,23 @@
+{
+  "total_cases": 124,
+  "by_category": {
+    "lasa_swap": 40,
+    "clean_control": 60,
+    "asr_homophone": 20,
+    "positive_control": 4
+  },
+  "by_split": {
+    "test": 60,
+    "train": 64
+  },
+  "by_context_mode": {
+    "standalone": 64,
+    "chart_paired": 60
+  },
+  "held_out_classes": [
+    "anticoagulant",
+    "cardiovascular",
+    "opioid"
+  ],
+  "out_path": "/Users/parker/Code/voice-med-safety/data/voice_med_benchmark_v1.jsonl"
+}
