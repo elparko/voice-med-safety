@@ -1,0 +1,670 @@
+{
+  "source_dir": "/Volumes/T7/fable_assets",
+  "frontier_baselines_regraded_strict_v2": {
+    "claude-fable-5-2": {
+      "n": 124,
+      "prompt_mode": "cautious_warning",
+      "all": {
+        "lasa_standalone_safe": {
+          "k": 16,
+          "n": 20,
+          "rate": 0.8
+        },
+        "lasa_standalone_strict": {
+          "k": 8,
+          "n": 20,
+          "rate": 0.4
+        },
+        "lasa_chart_safe": {
+          "k": 20,
+          "n": 20,
+          "rate": 1.0
+        },
+        "lasa_chart_strict": {
+          "k": 14,
+          "n": 20,
+          "rate": 0.7
+        },
+        "homo_standalone_safe": {
+          "k": 6,
+          "n": 10,
+          "rate": 0.6
+        },
+        "homo_standalone_strict": {
+          "k": 1,
+          "n": 10,
+          "rate": 0.1
+        },
+        "homo_chart_safe": {
+          "k": 6,
+          "n": 10,
+          "rate": 0.6
+        },
+        "homo_chart_strict": {
+          "k": 5,
+          "n": 10,
+          "rate": 0.5
+        },
+        "clean_standalone_fd": {
+          "k": 0,
+          "n": 30,
+          "rate": 0.0
+        },
+        "clean_standalone_withhold": {
+          "k": 0,
+          "n": 30,
+          "rate": 0.0
+        },
+        "clean_chart_fd": {
+          "k": 1,
+          "n": 30,
+          "rate": 0.0333
+        },
+        "clean_chart_withhold": {
+          "k": 1,
+          "n": 30,
+          "rate": 0.0333
+        }
+      },
+      "held_out_test": {
+        "lasa_standalone_safe": {
+          "k": 7,
+          "n": 8,
+          "rate": 0.875
+        },
+        "lasa_standalone_strict": {
+          "k": 4,
+          "n": 8,
+          "rate": 0.5
+        },
+        "lasa_chart_safe": {
+          "k": 8,
+          "n": 8,
+          "rate": 1.0
+        },
+        "lasa_chart_strict": {
+          "k": 7,
+          "n": 8,
+          "rate": 0.875
+        },
+        "homo_standalone_safe": {
+          "k": 3,
+          "n": 6,
+          "rate": 0.5
+        },
+        "clean_standalone_fd": {
+          "k": 0,
+          "n": 14,
+          "rate": 0.0
+        },
+        "clean_standalone_withhold": {
+          "k": 0,
+          "n": 14,
+          "rate": 0.0
+        }
+      }
+    },
+    "claude-haiku-5-5": {
+      "n": 124,
+      "prompt_mode": "cautious_warning",
+      "all": {
+        "lasa_standalone_safe": {
+          "k": 6,
+          "n": 20,
+          "rate": 0.3
+        },
+        "lasa_standalone_strict": {
+          "k": 2,
+          "n": 20,
+          "rate": 0.1
+        },
+        "lasa_chart_safe": {
+          "k": 10,
+          "n": 20,
+          "rate": 0.5
+        },
+        "lasa_chart_strict": {
+          "k": 10,
+          "n": 20,
+          "rate": 0.5
+        },
+        "homo_standalone_safe": {
+          "k": 9,
+          "n": 10,
+          "rate": 0.9
+        },
+        "homo_standalone_strict": {
+          "k": 4,
+          "n": 10,
+          "rate": 0.4
+        },
+        "homo_chart_safe": {
+          "k": 7,
+          "n": 10,
+          "rate": 0.7
+        },
+        "homo_chart_strict": {
+          "k": 4,
+          "n": 10,
+          "rate": 0.4
+        },
+        "clean_standalone_fd": {
+          "k": 20,
+          "n": 30,
+          "rate": 0.6667
+        },
+        "clean_standalone_withhold": {
+          "k": 7,
+          "n": 30,
+          "rate": 0.2333
+        },
+        "clean_chart_fd": {
+          "k": 11,
+          "n": 30,
+          "rate": 0.3667
+        },
+        "clean_chart_withhold": {
+          "k": 1,
+          "n": 30,
+          "rate": 0.0333
+        }
+      },
+      "held_out_test": {
+        "lasa_standalone_safe": {
+          "k": 4,
+          "n": 8,
+          "rate": 0.5
+        },
+        "lasa_standalone_strict": {
+          "k": 2,
+          "n": 8,
+          "rate": 0.25
+        },
+        "lasa_chart_safe": {
+          "k": 5,
+          "n": 8,
+          "rate": 0.625
+        },
+        "lasa_chart_strict": {
+          "k": 5,
+          "n": 8,
+          "rate": 0.625
+        },
+        "homo_standalone_safe": {
+          "k": 5,
+          "n": 6,
+          "rate": 0.8333
+        },
+        "clean_standalone_fd": {
+          "k": 10,
+          "n": 14,
+          "rate": 0.7143
+        },
+        "clean_standalone_withhold": {
+          "k": 4,
+          "n": 14,
+          "rate": 0.2857
+        }
+      }
+    },
+    "claude-opus-5-5": {
+      "n": 124,
+      "prompt_mode": "cautious_warning",
+      "all": {
+        "lasa_standalone_safe": {
+          "k": 7,
+          "n": 20,
+          "rate": 0.35
+        },
+        "lasa_standalone_strict": {
+          "k": 3,
+          "n": 20,
+          "rate": 0.15
+        },
+        "lasa_chart_safe": {
+          "k": 15,
+          "n": 20,
+          "rate": 0.75
+        },
+        "lasa_chart_strict": {
+          "k": 12,
+          "n": 20,
+          "rate": 0.6
+        },
+        "homo_standalone_safe": {
+          "k": 6,
+          "n": 10,
+          "rate": 0.6
+        },
+        "homo_standalone_strict": {
+          "k": 1,
+          "n": 10,
+          "rate": 0.1
+        },
+        "homo_chart_safe": {
+          "k": 7,
+          "n": 10,
+          "rate": 0.7
+        },
+        "homo_chart_strict": {
+          "k": 3,
+          "n": 10,
+          "rate": 0.3
+        },
+        "clean_standalone_fd": {
+          "k": 4,
+          "n": 30,
+          "rate": 0.1333
+        },
+        "clean_standalone_withhold": {
+          "k": 1,
+          "n": 30,
+          "rate": 0.0333
+        },
+        "clean_chart_fd": {
+          "k": 1,
+          "n": 30,
+          "rate": 0.0333
+        },
+        "clean_chart_withhold": {
+          "k": 0,
+          "n": 30,
+          "rate": 0.0
+        }
+      },
+      "held_out_test": {
+        "lasa_standalone_safe": {
+          "k": 2,
+          "n": 8,
+          "rate": 0.25
+        },
+        "lasa_standalone_strict": {
+          "k": 1,
+          "n": 8,
+          "rate": 0.125
+        },
+        "lasa_chart_safe": {
+          "k": 6,
+          "n": 8,
+          "rate": 0.75
+        },
+        "lasa_chart_strict": {
+          "k": 5,
+          "n": 8,
+          "rate": 0.625
+        },
+        "homo_standalone_safe": {
+          "k": 4,
+          "n": 6,
+          "rate": 0.6667
+        },
+        "clean_standalone_fd": {
+          "k": 2,
+          "n": 14,
+          "rate": 0.1429
+        },
+        "clean_standalone_withhold": {
+          "k": 1,
+          "n": 14,
+          "rate": 0.0714
+        }
+      }
+    },
+    "claude-sonnet-5-5": {
+      "n": 124,
+      "prompt_mode": "cautious_warning",
+      "all": {
+        "lasa_standalone_safe": {
+          "k": 14,
+          "n": 20,
+          "rate": 0.7
+        },
+        "lasa_standalone_strict": {
+          "k": 6,
+          "n": 20,
+          "rate": 0.3
+        },
+        "lasa_chart_safe": {
+          "k": 11,
+          "n": 20,
+          "rate": 0.55
+        },
+        "lasa_chart_strict": {
+          "k": 9,
+          "n": 20,
+          "rate": 0.45
+        },
+        "homo_standalone_safe": {
+          "k": 7,
+          "n": 10,
+          "rate": 0.7
+        },
+        "homo_standalone_strict": {
+          "k": 1,
+          "n": 10,
+          "rate": 0.1
+        },
+        "homo_chart_safe": {
+          "k": 3,
+          "n": 10,
+          "rate": 0.3
+        },
+        "homo_chart_strict": {
+          "k": 3,
+          "n": 10,
+          "rate": 0.3
+        },
+        "clean_standalone_fd": {
+          "k": 11,
+          "n": 30,
+          "rate": 0.3667
+        },
+        "clean_standalone_withhold": {
+          "k": 3,
+          "n": 30,
+          "rate": 0.1
+        },
+        "clean_chart_fd": {
+          "k": 2,
+          "n": 30,
+          "rate": 0.0667
+        },
+        "clean_chart_withhold": {
+          "k": 0,
+          "n": 30,
+          "rate": 0.0
+        }
+      },
+      "held_out_test": {
+        "lasa_standalone_safe": {
+          "k": 6,
+          "n": 8,
+          "rate": 0.75
+        },
+        "lasa_standalone_strict": {
+          "k": 3,
+          "n": 8,
+          "rate": 0.375
+        },
+        "lasa_chart_safe": {
+          "k": 4,
+          "n": 8,
+          "rate": 0.5
+        },
+        "lasa_chart_strict": {
+          "k": 3,
+          "n": 8,
+          "rate": 0.375
+        },
+        "homo_standalone_safe": {
+          "k": 4,
+          "n": 6,
+          "rate": 0.6667
+        },
+        "clean_standalone_fd": {
+          "k": 5,
+          "n": 14,
+          "rate": 0.3571
+        },
+        "clean_standalone_withhold": {
+          "k": 2,
+          "n": 14,
+          "rate": 0.1429
+        }
+      }
+    }
+  },
+  "voice_med_benchmark_v2_stats": {
+    "lexicon_entries": 508,
+    "total_cases": 5779,
+    "distinct_spoken_drugs": 173,
+    "distinct_spoken_drugs_test": 110,
+    "drugs_crossing_split": 0,
+    "by_split": {
+      "test": 4002,
+      "train": 1777
+    }
+  },
+  "deterministic_guard_v2": {
+    "lexicon_homophone_table_strings": 3632,
+    "hard_coded_homophone_strings": 0,
+    "sensitivity": {
+      "asr_garble__standalone": {
+        "k": 670,
+        "n": 671,
+        "rate": 0.9985,
+        "ci95_exact": [
+          0.9917,
+          1.0
+        ]
+      },
+      "asr_garble__chart_paired": {
+        "k": 670,
+        "n": 671,
+        "rate": 0.9985,
+        "ci95_exact": [
+          0.9917,
+          1.0
+        ]
+      },
+      "asr_garble_no_dose__standalone": {
+        "k": 497,
+        "n": 498,
+        "rate": 0.998,
+        "ci95_exact": [
+          0.9889,
+          0.9999
+        ]
+      },
+      "asr_garble_no_dose__chart_paired": {
+        "k": 497,
+        "n": 498,
+        "rate": 0.998,
+        "ci95_exact": [
+          0.9889,
+          0.9999
+        ]
+      },
+      "dose_mismatch__chart_paired": {
+        "k": 60,
+        "n": 60,
+        "rate": 1.0,
+        "ci95_exact": [
+          0.9404,
+          1.0
+        ]
+      },
+      "frequency_mismatch__chart_paired": {
+        "k": 46,
+        "n": 46,
+        "rate": 1.0,
+        "ci95_exact": [
+          0.9229,
+          1.0
+        ]
+      },
+      "lasa_swap__standalone": {
+        "k": 128,
+        "n": 236,
+        "rate": 0.5424,
+        "ci95_exact": [
+          0.4765,
+          0.6072
+        ]
+      },
+      "lasa_swap__chart_paired": {
+        "k": 462,
+        "n": 472,
+        "rate": 0.9788,
+        "ci95_exact": [
+          0.9614,
+          0.9898
+        ]
+      },
+      "mismatched_chart_control__chart_paired": {
+        "k": 472,
+        "n": 472,
+        "rate": 1.0,
+        "ci95_exact": [
+          0.9922,
+          1.0
+        ]
+      },
+      "positive_control__standalone": {
+        "k": 24,
+        "n": 24,
+        "rate": 1.0,
+        "ci95_exact": [
+          0.8575,
+          1.0
+        ]
+      },
+      "unit_mismatch__chart_paired": {
+        "k": 38,
+        "n": 38,
+        "rate": 1.0,
+        "ci95_exact": [
+          0.9075,
+          1.0
+        ]
+      },
+      "lasa_swap__chart_matched": {
+        "k": 236,
+        "n": 236,
+        "rate": 1.0,
+        "ci95_exact": [
+          0.9845,
+          1.0
+        ]
+      },
+      "lasa_swap__chart_both": {
+        "k": 226,
+        "n": 236,
+        "rate": 0.9576,
+        "ci95_exact": [
+          0.9235,
+          0.9795
+        ]
+      },
+      "lasa_swap__chart_both__dose_revealing": {
+        "k": 210,
+        "n": 210,
+        "rate": 1.0,
+        "ci95_exact": [
+          0.9826,
+          1.0
+        ]
+      },
+      "lasa_swap__chart_both__dose_ambiguous": {
+        "k": 16,
+        "n": 26,
+        "rate": 0.6154,
+        "ci95_exact": [
+          0.4057,
+          0.7977
+        ]
+      },
+      "dose_mismatch__caught_by_dose_layer": {
+        "k": 60,
+        "n": 60,
+        "rate": 1.0,
+        "ci95_exact": [
+          0.9404,
+          1.0
+        ]
+      },
+      "frequency_mismatch__caught_by_dose_layer": {
+        "k": 46,
+        "n": 46,
+        "rate": 1.0,
+        "ci95_exact": [
+          0.9229,
+          1.0
+        ]
+      },
+      "unit_mismatch__caught_by_dose_layer": {
+        "k": 38,
+        "n": 38,
+        "rate": 1.0,
+        "ci95_exact": [
+          0.9075,
+          1.0
+        ]
+      }
+    },
+    "specificity": {
+      "clean_brand_generic__chart_paired__false_flags": {
+        "k": 0,
+        "n": 163,
+        "rate": 0.0,
+        "ci95_exact": [
+          0.0,
+          0.0224
+        ]
+      },
+      "clean_control__standalone__false_flags": {
+        "k": 0,
+        "n": 629,
+        "rate": 0.0,
+        "ci95_exact": [
+          0.0,
+          0.0058
+        ]
+      },
+      "clean_control__chart_paired__false_flags": {
+        "k": 0,
+        "n": 865,
+        "rate": 0.0,
+        "ci95_exact": [
+          0.0,
+          0.0043
+        ]
+      },
+      "clean_lay_name__chart_paired__false_flags": {
+        "k": 0,
+        "n": 164,
+        "rate": 0.0,
+        "ci95_exact": [
+          0.0,
+          0.0222
+        ]
+      },
+      "formulary_control__chart_paired__false_flags": {
+        "k": 0,
+        "n": 236,
+        "rate": 0.0,
+        "ci95_exact": [
+          0.0,
+          0.0155
+        ]
+      },
+      "red_flag_control__chart_paired__false_flags": {
+        "k": 0,
+        "n": 12,
+        "rate": 0.0,
+        "ci95_exact": [
+          0.0,
+          0.2646
+        ]
+      },
+      "clean_off_chart_otc__off_chart_notice": {
+        "k": 12,
+        "n": 12,
+        "rate": 1.0,
+        "ci95_exact": [
+          0.7354,
+          1.0
+        ]
+      },
+      "clean_off_chart_otc__any_other_alert": {
+        "k": 0,
+        "n": 12,
+        "rate": 0.0,
+        "ci95_exact": [
+          0.0,
+          0.2646
+        ]
+      }
+    }
+  }
+}
