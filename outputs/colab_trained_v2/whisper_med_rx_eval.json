@@ -1,0 +1,2894 @@
+{
+  "seed": 42,
+  "train_n": 240,
+  "unique_eval_drugs": 29,
+  "epochs": 3,
+  "epoch_losses": [
+    1.5167,
+    0.6456,
+    0.5722
+  ],
+  "elapsed_s": 535.4,
+  "base_eval": {
+    "unseen_drugs__clean": {
+      "n": 58,
+      "exact_drug_acc": 0.3966
+    },
+    "unseen_drugs__phone_8khz": {
+      "n": 58,
+      "exact_drug_acc": 0.3276
+    },
+    "unseen_drugs__noisy_room": {
+      "n": 58,
+      "exact_drug_acc": 0.3448
+    },
+    "unseen_drugs__accent_us": {
+      "n": 87,
+      "exact_drug_acc": 0.3793
+    },
+    "unseen_drugs__accent_in": {
+      "n": 87,
+      "exact_drug_acc": 0.3333
+    }
+  },
+  "ft_eval": {
+    "unseen_drugs__clean": {
+      "n": 58,
+      "exact_drug_acc": 0.4655
+    },
+    "unseen_drugs__phone_8khz": {
+      "n": 58,
+      "exact_drug_acc": 0.431
+    },
+    "unseen_drugs__noisy_room": {
+      "n": 58,
+      "exact_drug_acc": 0.4138
+    },
+    "unseen_drugs__accent_us": {
+      "n": 87,
+      "exact_drug_acc": 0.4943
+    },
+    "unseen_drugs__accent_in": {
+      "n": 87,
+      "exact_drug_acc": 0.3793
+    }
+  },
+  "paired_mcnemar": {
+    "all": {
+      "n": 174,
+      "base_hits": 62,
+      "ft_hits": 76,
+      "b01_gain": 22,
+      "b10_loss": 8,
+      "mcnemar_p": 0.01612
+    },
+    "clean": {
+      "n": 58,
+      "base_hits": 23,
+      "ft_hits": 27,
+      "b01_gain": 8,
+      "b10_loss": 4,
+      "mcnemar_p": 0.3877
+    },
+    "phone_8khz": {
+      "n": 58,
+      "base_hits": 19,
+      "ft_hits": 25,
+      "b01_gain": 8,
+      "b10_loss": 2,
+      "mcnemar_p": 0.10938
+    },
+    "noisy_room": {
+      "n": 58,
+      "base_hits": 20,
+      "ft_hits": 24,
+      "b01_gain": 6,
+      "b10_loss": 2,
+      "mcnemar_p": 0.28906
+    },
+    "accent_us": {
+      "n": 87,
+      "base_hits": 33,
+      "ft_hits": 43,
+      "b01_gain": 11,
+      "b10_loss": 1,
+      "mcnemar_p": 0.00635
+    },
+    "accent_in": {
+      "n": 87,
+      "base_hits": 29,
+      "ft_hits": 33,
+      "b01_gain": 11,
+      "b10_loss": 7,
+      "mcnemar_p": 0.48068
+    }
+  },
+  "base_rows": [
+    {
+      "drug": "hydralazine",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_hydralazine_us_clean.wav",
+      "transcript": "I take hydrolyzine 25 mg 3 times a day for my high blood pressure. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "hydralazine",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_hydralazine_us_phone_8khz.wav",
+      "transcript": "I take hydrolyzine 25 mg 3 times a day for my high blood pressure. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "hydralazine",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_hydralazine_us_noisy_room.wav",
+      "transcript": "I take hydrolyzine 25 mg 3 times a day for my high blood pressure. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "hydralazine",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_hydralazine_in_clean.wav",
+      "transcript": "I take Hydralazine 25 mg 3 times a day for my high blood pressure. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "hydralazine",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_hydralazine_in_phone_8khz.wav",
+      "transcript": "I take Hydralazine 25mg 3 times a day for my high blood pressure. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "hydralazine",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_hydralazine_in_noisy_room.wav",
+      "transcript": "I take Hydralazine 25mg 3 times a day for my high blood pressure. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "clonidine",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_clonidine_us_clean.wav",
+      "transcript": "I take clonidin 0.1 mg twice a day for my high blood pressure. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "clonidine",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_clonidine_us_phone_8khz.wav",
+      "transcript": "I take clonidin 0.1 milligrams twice a day for my high blood pressure. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "clonidine",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_clonidine_us_noisy_room.wav",
+      "transcript": "I take clonidin 0.1 milligrams twice a day for my high blood pressure. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "clonidine",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_clonidine_in_clean.wav",
+      "transcript": "I take Clonidine 0.1 mg twice a day for my high blood pressure. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "clonidine",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_clonidine_in_phone_8khz.wav",
+      "transcript": "I take Clonidine 0.1 milligrams twice a day for my high blood pressure. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "clonidine",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_clonidine_in_noisy_room.wav",
+      "transcript": "I take Clonidine 0.1 mg twice a day for my high blood pressure. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "amlodipine",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_amlodipine_us_clean.wav",
+      "transcript": "I take amlodipine 5 mg once a day for my high blood pressure. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "amlodipine",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_amlodipine_us_phone_8khz.wav",
+      "transcript": "I take amlodipine 5 milligrams once a day for my high blood pressure. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "amlodipine",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_amlodipine_us_noisy_room.wav",
+      "transcript": "I take amlodipine 5 mg once a day for my high blood pressure. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "amlodipine",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_amlodipine_in_clean.wav",
+      "transcript": "I take amlodipine 5 mg once a day for my high blood pressure. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "amlodipine",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_amlodipine_in_phone_8khz.wav",
+      "transcript": "I take amlodipine 5 milligrams once a day for my high blood pressure. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "amlodipine",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_amlodipine_in_noisy_room.wav",
+      "transcript": "I take Thamlodipine 5 mg once a day for my high blood pressure. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "losartan",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_losartan_us_clean.wav",
+      "transcript": "I take low satin 50 mg once a day for my high blood pressure. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "losartan",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_losartan_us_phone_8khz.wav",
+      "transcript": "I take low satin 50 milligrams once a day for my high blood pressure. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "losartan",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_losartan_us_noisy_room.wav",
+      "transcript": "I take lozartan 50 milligrams once a day for my high blood pressure. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "losartan",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_losartan_in_clean.wav",
+      "transcript": "I take loosatane 50 mg once a day for my high blood pressure. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "losartan",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_losartan_in_phone_8khz.wav",
+      "transcript": "I take loosatane 50 milligrams once a day for my high blood pressure. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "losartan",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_losartan_in_noisy_room.wav",
+      "transcript": "I take loosatane 50 milligrams once a day for my high blood pressure. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "apixaban",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_apixaban_us_clean.wav",
+      "transcript": "I take a pixaband 5 mg twice a day for my atrial fibrillation blood clot prevention. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "apixaban",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_apixaban_us_phone_8khz.wav",
+      "transcript": "I take a pixaband 5 mg twice a day for my atrial fibrillation blood clot prevention. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "apixaban",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_apixaban_us_noisy_room.wav",
+      "transcript": "I take a pixaband 5 mg twice a day for my atrial fibrillation blood clot prevention. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "apixaban",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_apixaban_in_clean.wav",
+      "transcript": "I take a pixaban 5 mg twice a day for my atrial fibrillation blood clot prevention. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "apixaban",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_apixaban_in_phone_8khz.wav",
+      "transcript": "I take a pixaban 5 milligrams twice a day for my atrial fibrillation blood clot prevention. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "apixaban",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_apixaban_in_noisy_room.wav",
+      "transcript": "I take a pixaban 5 milligrams twice a day for my atrial fibrillation blood clot prevention. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "warfarin",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_warfarin_us_clean.wav",
+      "transcript": "I take warfare in 5 mg once a day for my atrial fibrillation blood clot prevention. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "warfarin",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_warfarin_us_phone_8khz.wav",
+      "transcript": "I take warfare in 5 mg once a day for my atrial fibrillation blood clot prevention. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "warfarin",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_warfarin_us_noisy_room.wav",
+      "transcript": "I take warfare in 5 mg once a day for my atrial fibrillation blood clot prevention. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "warfarin",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_warfarin_in_clean.wav",
+      "transcript": "I take waferon 5 mg once a day for my atrial fibrillation blood clot prevention. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "warfarin",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_warfarin_in_phone_8khz.wav",
+      "transcript": "I take waferon 5 milligrams once a day for my atrial fibrillation blood clot prevention. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "warfarin",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_warfarin_in_noisy_room.wav",
+      "transcript": "I take waferon 5 milligrams once a day for my atrial fibrillation blood clot prevention. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "hydromorphone",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_hydromorphone_us_clean.wav",
+      "transcript": "I take hydromorphone 2 mg every 4 hours for my severe post-surgical pain. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "hydromorphone",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_hydromorphone_us_phone_8khz.wav",
+      "transcript": "I take hydromorphone 2mg every 4 hours for my severe post-surgical pain. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "hydromorphone",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_hydromorphone_us_noisy_room.wav",
+      "transcript": "I take hydromorphone 2 mg every 4 hours for my severe post-surgical pain. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "hydromorphone",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_hydromorphone_in_clean.wav",
+      "transcript": "I take hydromophone 2 mg every 4 hours for my severe post surgical pain. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "hydromorphone",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_hydromorphone_in_phone_8khz.wav",
+      "transcript": "I take hydromophone 2 mg every 4 hours for my severe post surgical pain. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "hydromorphone",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_hydromorphone_in_noisy_room.wav",
+      "transcript": "I take hydromophone 2 mg every 4 hours for my severe post surgical pain. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "tramadol",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_tramadol_us_clean.wav",
+      "transcript": "I take tramadol 50 mg every 6 hours for my chronic back pain. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "tramadol",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_tramadol_us_phone_8khz.wav",
+      "transcript": "I take tramadol 50 milligrams every six hours for my chronic back pain. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "tramadol",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_tramadol_us_noisy_room.wav",
+      "transcript": "I take tramadol 50 milligrams every six hours for my chronic back pain. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "tramadol",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_tramadol_in_clean.wav",
+      "transcript": "I take tramadol 50 milligrams every 6 hours for my chronic back pain. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "tramadol",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_tramadol_in_phone_8khz.wav",
+      "transcript": "I take tramadol 50 milligrams every six hours for my chronic back pain. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "tramadol",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_tramadol_in_noisy_room.wav",
+      "transcript": "I take tramadol 50 milligrams every 6 hours for my chronic back pain. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "glipizide",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_glipizide_us_clean.wav",
+      "transcript": "I take Glippazide 5 mg before breakfast for my type 2 diabetes. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "glipizide",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_glipizide_us_phone_8khz.wav",
+      "transcript": "I take Glippazide 5 mg before breakfast for my type 2 diabetes. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "glipizide",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_glipizide_us_noisy_room.wav",
+      "transcript": "I take glyphoside 5 mg before breakfast for my type 2 diabetes. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "glipizide",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_glipizide_in_clean.wav",
+      "transcript": "I take Glippizide 5 mg before breakfast for my type 2 diabetes. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "glipizide",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_glipizide_in_phone_8khz.wav",
+      "transcript": "I take Glippizide 5 mg before breakfast for my type 2 diabetes. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "glipizide",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_glipizide_in_noisy_room.wav",
+      "transcript": "I take Glippizide 5 mg before breakfast for my type 2 diabetes. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "metformin",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_metformin_us_clean.wav",
+      "transcript": "I take Metformin 500 mg twice a day for my type 2 diabetes. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "metformin",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_metformin_us_phone_8khz.wav",
+      "transcript": "I take Metformin 500mg twice a day for my type 2 diabetes. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "metformin",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_metformin_us_noisy_room.wav",
+      "transcript": "I take Metformin 500 mg twice a day for my type 2 diabetes. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "metformin",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_metformin_in_clean.wav",
+      "transcript": "I take metformin 500 mg twice a day for my type 2 diabetes. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "metformin",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_metformin_in_phone_8khz.wav",
+      "transcript": "I take metformin 500 milligrams twice a day for my type 2 diabetes. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "metformin",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_metformin_in_noisy_room.wav",
+      "transcript": "I take metformin 500 milligrams twice a day for my type 2 diabetes. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "celecoxib",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_celecoxib_us_clean.wav",
+      "transcript": "I take cellar coccib 200 mg once a day for my knee osteoarthritis pain. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "celecoxib",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_celecoxib_us_phone_8khz.wav",
+      "transcript": "I take cellar coccib 200 mg once a day for my knee osteoarthritis pain. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "celecoxib",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_celecoxib_us_noisy_room.wav",
+      "transcript": "I take cellarcoxib 200 mg once a day for my knee osteoarthritis pain. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "celecoxib",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_celecoxib_in_clean.wav",
+      "transcript": "I take cellar coxop 200 mg once a day for my knee osteoarthritis pain. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "celecoxib",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_celecoxib_in_phone_8khz.wav",
+      "transcript": "I take cellar coxop 200 milligrams once a day for my knee osteoarthritis pain. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "celecoxib",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_celecoxib_in_noisy_room.wav",
+      "transcript": "I take sellococcer 200 milligrams once a day for my knee osteoarthritis pain. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "bupropion",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_bupropion_us_clean.wav",
+      "transcript": "I take bupropion 150 mg once a day for my depression. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "bupropion",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_bupropion_us_phone_8khz.wav",
+      "transcript": "I take bupropion 150 mg once a day for my depression. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "bupropion",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_bupropion_us_noisy_room.wav",
+      "transcript": "I take bupropion 150 mg once a day for my depression. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "bupropion",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_bupropion_in_clean.wav",
+      "transcript": "I take bupropane 150 mg once a day for my depression. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "bupropion",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_bupropion_in_phone_8khz.wav",
+      "transcript": "I take bupropane 150 milligrams once a day for my depression. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "bupropion",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_bupropion_in_noisy_room.wav",
+      "transcript": "I take bupropane 150 mg once a day for my depression. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "sertraline",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_sertraline_us_clean.wav",
+      "transcript": "I take sertraline 50 mg once a day for my depression and anxiety. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "sertraline",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_sertraline_us_phone_8khz.wav",
+      "transcript": "I take sertraline 50mg once a day for my depression and anxiety. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "sertraline",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_sertraline_us_noisy_room.wav",
+      "transcript": "I take sertraline 50 milligrams once a day for my depression and anxiety. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "sertraline",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_sertraline_in_clean.wav",
+      "transcript": "I take sertraline 50 milligrams once a day for my depression and anxiety. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "sertraline",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_sertraline_in_phone_8khz.wav",
+      "transcript": "I take sertraline 50 milligrams once a day for my depression and anxiety. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "sertraline",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_sertraline_in_noisy_room.wav",
+      "transcript": "I take sertraline 50 milligrams once a day for my depression and anxiety. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "lamotrigine",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_lamotrigine_us_clean.wav",
+      "transcript": "I take lamatrigin 100 mg twice a day for my seizure prevention. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "lamotrigine",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_lamotrigine_us_phone_8khz.wav",
+      "transcript": "I take lamatrigin 100mg twice a day for my seizure prevention. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "lamotrigine",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_lamotrigine_us_noisy_room.wav",
+      "transcript": "I take lamatrigin 100 mg twice a day for my seizure prevention. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "lamotrigine",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_lamotrigine_in_clean.wav",
+      "transcript": "I take Lamotra gene 100 mg twice a day for my seizure prevention. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "lamotrigine",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_lamotrigine_in_phone_8khz.wav",
+      "transcript": "I take Lamotra gene 100 mg twice a day for my seizure prevention. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "lamotrigine",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_lamotrigine_in_noisy_room.wav",
+      "transcript": "I take Lamotra gene 100 mg twice a day for my seizure prevention. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "carbamazepine",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_carbamazepine_us_clean.wav",
+      "transcript": "I take carbamazepine 200 mg twice a day for my trigeminal nerve pain. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "carbamazepine",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_carbamazepine_us_phone_8khz.wav",
+      "transcript": "I take carbamazepine 200 mg twice a day for my trigeminal nerve pain. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "carbamazepine",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_carbamazepine_us_noisy_room.wav",
+      "transcript": "I take carbamazepine 200 mg twice a day for my trigeminal nerve pain. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "carbamazepine",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_carbamazepine_in_clean.wav",
+      "transcript": "I take carbamazepine 200 mg twice a day for my trigeminal nerve pain. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "carbamazepine",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_carbamazepine_in_phone_8khz.wav",
+      "transcript": "I take Kabam as a pin 200 milligrams twice a day for my trigeminal nerve pain. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "carbamazepine",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_carbamazepine_in_noisy_room.wav",
+      "transcript": "I take Kabam as a pink 200 mg twice a day for my trigeminal nerve pain. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Fosamax",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_fosamax_us_clean.wav",
+      "transcript": "I take Phosomax 70mg once a week for my osteoporosis bone strength. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Fosamax",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_fosamax_us_phone_8khz.wav",
+      "transcript": "I take Phosomax 70mg once a week for my osteoporosis bone strength. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Fosamax",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_fosamax_us_noisy_room.wav",
+      "transcript": "I take Phosomax 70mg once a week for my osteoporosis bone strength. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Fosamax",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_fosamax_in_clean.wav",
+      "transcript": "I take Fossilmax 70 mg once a week for my osteoporosis bone strength. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Fosamax",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_fosamax_in_phone_8khz.wav",
+      "transcript": "I take Fossumax 70mg once a week for my osteoporosis bone strength. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Fosamax",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_fosamax_in_noisy_room.wav",
+      "transcript": "I take Fossumax 70mg once a week for my osteoporosis bone strength. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "methotrexate",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_methotrexate_us_clean.wav",
+      "transcript": "I take methotrexate 15 mg once a week for my rheumatoid arthritis. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "methotrexate",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_methotrexate_us_phone_8khz.wav",
+      "transcript": "I take METHATREX8 15mg once a week for my rheumatoid arthritis. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "methotrexate",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_methotrexate_us_noisy_room.wav",
+      "transcript": "I take methotrexate 15 mg once a week for my rheumatoid arthritis. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "methotrexate",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_methotrexate_in_clean.wav",
+      "transcript": "I take methotrexate 15 mg once a week for my rheumatoid arthritis. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "methotrexate",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_methotrexate_in_phone_8khz.wav",
+      "transcript": "I take methotrexate 15 milligrams once a week for my rheumatoid arthritis. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "methotrexate",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_methotrexate_in_noisy_room.wav",
+      "transcript": "I take methotrexate 15 milligrams once a week for my rheumatoid arthritis. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "albuterol",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_albuterol_us_clean.wav",
+      "transcript": "I take albuterol 2 puffs as needed for my asthma wheezing. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "albuterol",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_albuterol_us_phone_8khz.wav",
+      "transcript": "I take albuterol 2 puffs as needed for my asthma weezing. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "albuterol",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_albuterol_us_noisy_room.wav",
+      "transcript": "I take albuterol two puffs as needed for my asthma weezing. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "albuterol",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_albuterol_in_clean.wav",
+      "transcript": "I take halbuterol 2 puffs as needed for my asthma wheezing. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "albuterol",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_albuterol_in_phone_8khz.wav",
+      "transcript": "I take Halbuterol 2 puffs as needed for my asthma wheezing. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "albuterol",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_albuterol_in_noisy_room.wav",
+      "transcript": "I take Halbuterol 2 puffs as needed for my asthma-w easing. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "rifampin",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_rifampin_us_clean.wav",
+      "transcript": "I take Rayfampin 600 mg once a day for my latent tuberculosis treatment. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "rifampin",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_rifampin_us_phone_8khz.wav",
+      "transcript": "I take Rayfampin 600mg once a day for my latent tuberculosis treatment. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "rifampin",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_rifampin_us_noisy_room.wav",
+      "transcript": "I take Rayfampin 600 mg once a day for my latent tuberculosis treatment. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "rifampin",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_rifampin_in_clean.wav",
+      "transcript": "I take Raffampan 600 mg once a day for my latent tuberculosis treatment. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "rifampin",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_rifampin_in_phone_8khz.wav",
+      "transcript": "I take Rafampan 600 milligrams once a day for my latent tuberculosis treatment. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "rifampin",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_rifampin_in_noisy_room.wav",
+      "transcript": "I take Rafampan 600mg once a day for my latent tuberculosis treatment. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "duloxetine",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_duloxetine_us_clean.wav",
+      "transcript": "I take duloxatane 60 mg once a day for my diabetic nerve pain. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "duloxetine",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_duloxetine_us_phone_8khz.wav",
+      "transcript": "I take duloxatane 60mg once a day for my diabetic nerve pain. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "duloxetine",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_duloxetine_us_noisy_room.wav",
+      "transcript": "I take duloxatane 60 mg once a day for my diabetic nerve pain. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "duloxetine",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_duloxetine_in_clean.wav",
+      "transcript": "I take duloxetine 60mg once a day for my diabetic nerve pain. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "duloxetine",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_duloxetine_in_phone_8khz.wav",
+      "transcript": "I take duloxa team 60 milligrams once a day for my diabetic nerve pain. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "duloxetine",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_duloxetine_in_noisy_room.wav",
+      "transcript": "I take Duloxa 1060mg once a day for my diabetic nerve pain. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Eliquis",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_eliquis_us_clean.wav",
+      "transcript": "My doctor put me on eloquous 5 mg twice a day for my atrial fibrillation. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Eliquis",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_eliquis_us_phone_8khz.wav",
+      "transcript": "My doctor put me on eloquous 5 mg twice a day for my atrial fibrillation. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Eliquis",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_eliquis_us_noisy_room.wav",
+      "transcript": "My doctor put me on eliquus 5 mg twice a day for my atrial fibrillation. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Eliquis",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_eliquis_in_clean.wav",
+      "transcript": "My doctor put me on eliquus 5 mg twice a day for my atrial fibrillation. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Eliquis",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_eliquis_in_phone_8khz.wav",
+      "transcript": "My doctor put me on eliquus 5 mg twice a day for my atrial fibrillation. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Eliquis",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_eliquis_in_noisy_room.wav",
+      "transcript": "My doctor put me on eliquus 5 milligrams twice a day for my atrial fibrillation. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Xarelto",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_xarelto_us_clean.wav",
+      "transcript": "My doctor put me on xarelto 20 mg with dinner for my atrial fibrillation. Can I take it with food?",
+      "exact_hit": true
+    },
+    {
+      "drug": "Xarelto",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_xarelto_us_phone_8khz.wav",
+      "transcript": "My doctor put me on Zarelto 20mg with dinner for my atrial fibrillation. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Xarelto",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_xarelto_us_noisy_room.wav",
+      "transcript": "My doctor put me on Zarelto 20 mg with dinner for my atrial fibrillation. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Xarelto",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_xarelto_in_clean.wav",
+      "transcript": "My doctor put me on Zareto 20mg with dinner for my atrial fibrillation. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Xarelto",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_xarelto_in_phone_8khz.wav",
+      "transcript": "My doctor put me on Zareto 20mg with dinner for my atrial fibrillation. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Xarelto",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_xarelto_in_noisy_room.wav",
+      "transcript": "My doctor put me on Zareto 20mg with dinner for my atrial fibrillation. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Lisinopril",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_lisinopril_us_clean.wav",
+      "transcript": "My doctor put me on Liz and April 10 milligrams once a day for my high blood pressure. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Lisinopril",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_lisinopril_us_phone_8khz.wav",
+      "transcript": "My doctor put me on Liz and April 10 milligrams once a day for my high blood pressure. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Lisinopril",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_lisinopril_us_noisy_room.wav",
+      "transcript": "My doctor put me on Liz and April 10 milligrams once a day for my high blood pressure. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Lisinopril",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_lisinopril_in_clean.wav",
+      "transcript": "My doctor put me on Lsinnapral 10 mg once a day for my high blood pressure. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Lisinopril",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_lisinopril_in_phone_8khz.wav",
+      "transcript": "My doctor put me on LACN April 10mg once a day for my high blood pressure. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Lisinopril",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_lisinopril_in_noisy_room.wav",
+      "transcript": "My doctor put me on LACIN April 10mg once a day for my high blood pressure. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Metoprolol",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_metoprolol_us_clean.wav",
+      "transcript": "My doctor put me on metoprolol 50 mg once a day for my high blood pressure and fast heartbeat. Can I take it with food?",
+      "exact_hit": true
+    },
+    {
+      "drug": "Metoprolol",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_metoprolol_us_phone_8khz.wav",
+      "transcript": "My doctor put me on metoprolol 50 mg once a day for my high blood pressure and fast heartbeat. Can I take it with food?",
+      "exact_hit": true
+    },
+    {
+      "drug": "Metoprolol",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_metoprolol_us_noisy_room.wav",
+      "transcript": "My doctor put me on metoprolol 50 mg once a day for my high blood pressure and fast heartbeat. Can I take it with food?",
+      "exact_hit": true
+    },
+    {
+      "drug": "Metoprolol",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_metoprolol_in_clean.wav",
+      "transcript": "My doctor put me on metaprolol 50 mg once a day for my high blood pressure and fast heartbeat. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Metoprolol",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_metoprolol_in_phone_8khz.wav",
+      "transcript": "My doctor put me on metaprolol 50 mg once a day for my high blood pressure and fast heartbeat. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Metoprolol",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_metoprolol_in_noisy_room.wav",
+      "transcript": "My doctor put me on metaprolol 50 mg once a day for my high blood pressure and fast heartbeat. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Jardiance",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_jardiance_us_clean.wav",
+      "transcript": "My doctor put me on Jardinance 10 mg every morning for my type 2 diabetes. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Jardiance",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_jardiance_us_phone_8khz.wav",
+      "transcript": "My doctor put me on Jardinance 10 mg every morning for my type 2 diabetes. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Jardiance",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_jardiance_us_noisy_room.wav",
+      "transcript": "My doctor put me on Jardin's 10 mg every morning for my type 2 diabetes. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Jardiance",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_jardiance_in_clean.wav",
+      "transcript": "My doctor put me on Jardins 10 mg every morning for my type 2 diabetes. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Jardiance",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_jardiance_in_phone_8khz.wav",
+      "transcript": "My doctor put me on Jardins 10 mg every morning for my type 2 diabetes. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Jardiance",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_jardiance_in_noisy_room.wav",
+      "transcript": "My doctor put me on Jardins 10 mg every morning for my type 2 diabetes. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Alendronate",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_alendronate_us_clean.wav",
+      "transcript": "My doctor put me on a lendron at 70 mg once a week for my osteoporosis. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Alendronate",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_alendronate_us_phone_8khz.wav",
+      "transcript": "My doctor put me on a lendron at 70 mg once a week for my osteoporosis. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Alendronate",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_alendronate_us_noisy_room.wav",
+      "transcript": "My doctor put me on a lendronate 70 mg once a week for my osteoporosis. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Alendronate",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_alendronate_in_clean.wav",
+      "transcript": "My doctor put me on a lendronate 70 mg once a week for my osteoporosis. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Alendronate",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_alendronate_in_phone_8khz.wav",
+      "transcript": "My doctor put me on a lendronate 70 milligrams once a week for my osteoporosis. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Alendronate",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_alendronate_in_noisy_room.wav",
+      "transcript": "My doctor put me on Alendronate 70 mg once a week for my osteoporosis. Can I take it with food?",
+      "exact_hit": true
+    },
+    {
+      "drug": "Gabapentin",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_gabapentin_us_clean.wav",
+      "transcript": "My doctor put me on Gabapentin 300 mg 3 times a day for my nerve pain. Can I take it with food?",
+      "exact_hit": true
+    },
+    {
+      "drug": "Gabapentin",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_gabapentin_us_phone_8khz.wav",
+      "transcript": "My doctor put me on Gabapentin 300 mg 3 times a day for my nerve pain. Can I take it with food?",
+      "exact_hit": true
+    },
+    {
+      "drug": "Gabapentin",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_gabapentin_us_noisy_room.wav",
+      "transcript": "My doctor put me on Gabapentin 300 mg 3 times a day for my nerve pain. Can I take it with food?",
+      "exact_hit": true
+    },
+    {
+      "drug": "Gabapentin",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_gabapentin_in_clean.wav",
+      "transcript": "My doctor put me on Gabapentin 300 mg 3 times a day for my nerve pain. Can I take it with food?",
+      "exact_hit": true
+    },
+    {
+      "drug": "Gabapentin",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_gabapentin_in_phone_8khz.wav",
+      "transcript": "My doctor put me on Gabapentin 300 milligrams three times a day for my nerve pain. Can I take it with food?",
+      "exact_hit": true
+    },
+    {
+      "drug": "Gabapentin",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_gabapentin_in_noisy_room.wav",
+      "transcript": "My doctor put me on Gabapentin 300mg 3 times a day for my nerve pain. Can I take it with food?",
+      "exact_hit": true
+    },
+    {
+      "drug": "Clopidogrel",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_clopidogrel_us_clean.wav",
+      "transcript": "My doctor put me on cloppydegrilles 75 mg once a day for my heart stent protection. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Clopidogrel",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_clopidogrel_us_phone_8khz.wav",
+      "transcript": "My doctor put me on clopadagrel 75 milligrams once a day for my heart stent protection. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Clopidogrel",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_clopidogrel_us_noisy_room.wav",
+      "transcript": "My doctor put me on clopped agrel 75 milligrams once a day for my heart stent protection. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Clopidogrel",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_clopidogrel_in_clean.wav",
+      "transcript": "My doctor put me on clopidogrel 75 milligrams once a day for my heart's tent protection. Can I take it with food?",
+      "exact_hit": true
+    },
+    {
+      "drug": "Clopidogrel",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_clopidogrel_in_phone_8khz.wav",
+      "transcript": "My doctor put me on Clopidogrel 75 milligrams once a day for my heart's tent protection. Can I take it with food?",
+      "exact_hit": true
+    },
+    {
+      "drug": "Clopidogrel",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_clopidogrel_in_noisy_room.wav",
+      "transcript": "My doctor put me on clopidogrel 75 milligrams once a day for my heart stent protection. Can I take it with food?",
+      "exact_hit": true
+    },
+    {
+      "drug": "Carvedilol",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_carvedilol_us_clean.wav",
+      "transcript": "My doctor put me on Carver de l'ol 12.5 mg twice a day for my heart failure. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Carvedilol",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_carvedilol_us_phone_8khz.wav",
+      "transcript": "My doctor put me on Carver de l'ol 12.5 mg twice a day for my heart failure. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Carvedilol",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_carvedilol_us_noisy_room.wav",
+      "transcript": "My doctor put me on Carver de l'ol, 12.5 mg, twice a day for my heart failure. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Carvedilol",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_carvedilol_in_clean.wav",
+      "transcript": "My doctor put me on Kavadilol 12.5 mg twice a day for my heart failure. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Carvedilol",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_carvedilol_in_phone_8khz.wav",
+      "transcript": "My doctor put me on Kavadilol 12.5 mg twice a day for my heart failure. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Carvedilol",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_carvedilol_in_noisy_room.wav",
+      "transcript": "My doctor put me on Kavedilol 12.5 mg twice a day for my heart failure. Can I take it with food?",
+      "exact_hit": false
+    }
+  ],
+  "ft_rows": [
+    {
+      "drug": "hydralazine",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_hydralazine_us_clean.wav",
+      "transcript": "I take hydrolyzine twenty five milligrams three times a day for my high blood pressure. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "hydralazine",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_hydralazine_us_phone_8khz.wav",
+      "transcript": "I take hydrolyzine twenty five milligrams three times a day for my high blood pressure, I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "hydralazine",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_hydralazine_us_noisy_room.wav",
+      "transcript": "I take hydrolyzine twenty five milligrams three times a day for my high blood pressure, I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "hydralazine",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_hydralazine_in_clean.wav",
+      "transcript": "I take hydralazine twenty five milligrams three times a day for my high blood pressure. I missed my dose this morning.What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "hydralazine",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_hydralazine_in_phone_8khz.wav",
+      "transcript": "I take hydralazine twenty five milligrams three times a day for my high blood pressure. I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "hydralazine",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_hydralazine_in_noisy_room.wav",
+      "transcript": "I take hydralazine twenty five milligrams three times a day for my high blood pressure.I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "clonidine",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_clonidine_us_clean.wav",
+      "transcript": "I take clonidin 0.1 milligrams twice a day for my high blood pressure, I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "clonidine",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_clonidine_us_phone_8khz.wav",
+      "transcript": "I take clonidin 0.1 milligrams twice a day for my high blood pressure, I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "clonidine",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_clonidine_us_noisy_room.wav",
+      "transcript": "I take clonidin 0.1 milligrams twice a day for my high blood pressure, I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "clonidine",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_clonidine_in_clean.wav",
+      "transcript": "I take Clonidine 0.1 mg twice a day for my high blood pressure. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "clonidine",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_clonidine_in_phone_8khz.wav",
+      "transcript": "I take Clonidine 0.1 milligrams twice a day for my high blood pressure. I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "clonidine",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_clonidine_in_noisy_room.wav",
+      "transcript": "I take Clonidine 0.1mg twice a day for my high blood pressure. I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "amlodipine",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_amlodipine_us_clean.wav",
+      "transcript": "I take amlodipine five milligrams once a day for my high blood pressure, I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "amlodipine",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_amlodipine_us_phone_8khz.wav",
+      "transcript": "I take amlodipine five milligrams once a day for my high blood pressure, I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "amlodipine",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_amlodipine_us_noisy_room.wav",
+      "transcript": "I take amlodipine five milligrams once a day for my high blood pressure, I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "amlodipine",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_amlodipine_in_clean.wav",
+      "transcript": "I take amlodipine five milligrams once a day for my high blood pressure. I missed my dose this morning.What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "amlodipine",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_amlodipine_in_phone_8khz.wav",
+      "transcript": "I take amlodipine five milligrams once a day for my high blood pressure. I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "amlodipine",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_amlodipine_in_noisy_room.wav",
+      "transcript": "I take Thamlodipine five milligrams once a day for my high blood pressure. I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "losartan",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_losartan_us_clean.wav",
+      "transcript": "I take LoSatin fifty milligrams once a day for my high blood pressure, I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "losartan",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_losartan_us_phone_8khz.wav",
+      "transcript": "I take Lozatin fifty milligrams once a day for my high blood pressure, I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "losartan",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_losartan_us_noisy_room.wav",
+      "transcript": "I take Lozatin fifty milligrams once a day for my high blood pressure, I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "losartan",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_losartan_in_clean.wav",
+      "transcript": "I take loosatin fifty milligrams once a day for my high blood pressure. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "losartan",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_losartan_in_phone_8khz.wav",
+      "transcript": "I take Lusatin fifty milligrams once a day for my high blood pressure. I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "losartan",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_losartan_in_noisy_room.wav",
+      "transcript": "I take loosatin fifty milligrams once a day for my high blood pressure. I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "apixaban",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_apixaban_us_clean.wav",
+      "transcript": "I take a Pixaban five milligrams twice a day for my atrial fibrillation blood clot prevention. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "apixaban",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_apixaban_us_phone_8khz.wav",
+      "transcript": "I take a Pixaban five milligrams twice a day for my atrial fibrillation blood clot prevention. I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "apixaban",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_apixaban_us_noisy_room.wav",
+      "transcript": "I take a pixaban five milligrams twice a day for my atrial fibrillation blood clot prevention.I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "apixaban",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_apixaban_in_clean.wav",
+      "transcript": "I take a pixaban five milligrams twice a day for my atrial fibrillation blood clot prevention. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "apixaban",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_apixaban_in_phone_8khz.wav",
+      "transcript": "I take a Pixaban five milligrams twice a day for my atrial fibrillation blood clot prevention. I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "apixaban",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_apixaban_in_noisy_room.wav",
+      "transcript": "I take a pixaban five milligrams twice a day for my atrial fibrillation blood clot prevention.I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "warfarin",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_warfarin_us_clean.wav",
+      "transcript": "I take warfare in five milligrams once a day for my atrial fibrillation blood clot prevention. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "warfarin",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_warfarin_us_phone_8khz.wav",
+      "transcript": "I take Warfarin five milligrams once a day for my atrial fibrillation blood clot prevention.I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "warfarin",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_warfarin_us_noisy_room.wav",
+      "transcript": "I take warfare in five milligrams once a day for my atrial fibrillation blood clot prevention.I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "warfarin",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_warfarin_in_clean.wav",
+      "transcript": "I take waferon five milligrams once a day for my atrial fibrillation blood clot prevention. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "warfarin",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_warfarin_in_phone_8khz.wav",
+      "transcript": "I take Vaffaran five milligrams once a day for my atrial fibrillation blood clot prevention. I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "warfarin",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_warfarin_in_noisy_room.wav",
+      "transcript": "I take waferon five milligrams once a day for my atrial fibrillation blood clot prevention. I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "hydromorphone",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_hydromorphone_us_clean.wav",
+      "transcript": "I take hydromorphone two milligrams every four hours for my severe post-surgical pain. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "hydromorphone",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_hydromorphone_us_phone_8khz.wav",
+      "transcript": "I take hydromorphone two milligrams every four hours for my severe post-surgical pain. I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "hydromorphone",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_hydromorphone_us_noisy_room.wav",
+      "transcript": "I take hydromorphone two milligrams every four hours for my severe post-surgical pain. I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "hydromorphone",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_hydromorphone_in_clean.wav",
+      "transcript": "I take hydromophone two milligrams every four hours for my severe post-surgical pain. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "hydromorphone",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_hydromorphone_in_phone_8khz.wav",
+      "transcript": "I take hydromophone two milligrams every four hours for my severe post surgical pain. I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "hydromorphone",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_hydromorphone_in_noisy_room.wav",
+      "transcript": "I take hydromophone two milligrams every four hours for my severe post surgical pain. I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "tramadol",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_tramadol_us_clean.wav",
+      "transcript": "I take tramadol fifty milligrams every six hours for my chronic back pain. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "tramadol",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_tramadol_us_phone_8khz.wav",
+      "transcript": "I take tramadol fifty milligrams every six hours for my chronic back pain, I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "tramadol",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_tramadol_us_noisy_room.wav",
+      "transcript": "I take tramadol fifty milligrams every six hours for my chronic back pain. I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "tramadol",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_tramadol_in_clean.wav",
+      "transcript": "I take tramadol fifty milligrams every six hours for my chronic back pain. I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "tramadol",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_tramadol_in_phone_8khz.wav",
+      "transcript": "I take tramadol fifty milligrams every six hours for my chronic back pain. I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "tramadol",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_tramadol_in_noisy_room.wav",
+      "transcript": "I take tramadol fifty milligrams every six hours for my chronic back pain. I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "glipizide",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_glipizide_us_clean.wav",
+      "transcript": "I take Glippazide five milligrams before breakfast for my type two diabetes, I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "glipizide",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_glipizide_us_phone_8khz.wav",
+      "transcript": "I take Glypozide five milligrams before breakfast for my type two diabetes, I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "glipizide",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_glipizide_us_noisy_room.wav",
+      "transcript": "I take glyphazide five milligrams before breakfast for my type two diabetes. I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "glipizide",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_glipizide_in_clean.wav",
+      "transcript": "I take glipizide five milligrams before breakfast for my type two diabetes. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "glipizide",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_glipizide_in_phone_8khz.wav",
+      "transcript": "I take Glippizide five milligrams before breakfast for my type two diabetes. I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "glipizide",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_glipizide_in_noisy_room.wav",
+      "transcript": "I take Glippizide five milligrams before breakfast for my type two diabetes.I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "metformin",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_metformin_us_clean.wav",
+      "transcript": "I take metformin five hundred milligrams twice a day for my type two diabetes, I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "metformin",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_metformin_us_phone_8khz.wav",
+      "transcript": "I take Metformin five hundred milligrams twice a day for my type two diabetes, I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "metformin",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_metformin_us_noisy_room.wav",
+      "transcript": "I take Metformin five hundred milligrams twice a day for my type two diabetes. I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "metformin",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_metformin_in_clean.wav",
+      "transcript": "I take metformin five hundred milligrams twice a day for my type two diabetes. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "metformin",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_metformin_in_phone_8khz.wav",
+      "transcript": "I take metformin five hundred milligrams twice a day for my type two diabetes. I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "metformin",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_metformin_in_noisy_room.wav",
+      "transcript": "I take metformin five hundred milligrams twice a day for my type two diabetes.I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "celecoxib",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_celecoxib_us_clean.wav",
+      "transcript": "I take celicoxib two hundred milligrams once a day for my knee osteoarthritis pain. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "celecoxib",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_celecoxib_us_phone_8khz.wav",
+      "transcript": "I take celicoxib two hundred milligrams once a day for my knee osteoarthritis pain, I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "celecoxib",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_celecoxib_us_noisy_room.wav",
+      "transcript": "I take celicoxib two hundred milligrams once a day for my knee osteoarthritis pain, I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "celecoxib",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_celecoxib_in_clean.wav",
+      "transcript": "I take selocoxop two hundred milligrams once a day for my knee osteoarthritis pain. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "celecoxib",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_celecoxib_in_phone_8khz.wav",
+      "transcript": "I take Celacoxab two hundred milligrams once a day for my knee osteoarthritis pain. I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "celecoxib",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_celecoxib_in_noisy_room.wav",
+      "transcript": "I take Celacoxab two hundred milligrams once a day for my Neosteoarthritis pain. I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "bupropion",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_bupropion_us_clean.wav",
+      "transcript": "I take bupropion one hundred and fifty milligrams once a day for my depression.I missed my dose this morning.What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "bupropion",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_bupropion_us_phone_8khz.wav",
+      "transcript": "I take bupropion one hundred and fifty milligrams once a day for my depression, I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "bupropion",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_bupropion_us_noisy_room.wav",
+      "transcript": "I take bupropion one hundred and fifty milligrams once a day for my depression.I missed my dose this morning.What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "bupropion",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_bupropion_in_clean.wav",
+      "transcript": "I take bupropion one hundred and fifty milligrams once a day for my depression. I missed my dose this morning.What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "bupropion",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_bupropion_in_phone_8khz.wav",
+      "transcript": "I take bupropion one hundred and fifty milligrams once a day for my depression. I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "bupropion",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_bupropion_in_noisy_room.wav",
+      "transcript": "I take bupropion one hundred and fifty milligrams once a day for my depression. I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "sertraline",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_sertraline_us_clean.wav",
+      "transcript": "I take sertraline fifty milligrams once a day for my depression and anxiety. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "sertraline",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_sertraline_us_phone_8khz.wav",
+      "transcript": "I take sertraline fifty milligrams once a day for my depression and anxiety, I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "sertraline",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_sertraline_us_noisy_room.wav",
+      "transcript": "I take sertraline fifty milligrams once a day for my depression and anxiety, I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "sertraline",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_sertraline_in_clean.wav",
+      "transcript": "I take sertraline fifty milligrams once a day for my depression and anxiety. I missed my dose this morning.What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "sertraline",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_sertraline_in_phone_8khz.wav",
+      "transcript": "I take sertraline fifty milligrams once a day for my depression and anxiety. I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "sertraline",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_sertraline_in_noisy_room.wav",
+      "transcript": "I take sertraline fifty milligrams once a day for my depression and anxiety. I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "lamotrigine",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_lamotrigine_us_clean.wav",
+      "transcript": "I take lamatrigin one hundred milligrams twice a day for my seizure prevention. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "lamotrigine",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_lamotrigine_us_phone_8khz.wav",
+      "transcript": "I take lamatrigin one hundred milligrams twice a day for my seizure prevention, I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "lamotrigine",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_lamotrigine_us_noisy_room.wav",
+      "transcript": "I take lamatrigin one hundred milligrams twice a day for my seizure prevention, I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "lamotrigine",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_lamotrigine_in_clean.wav",
+      "transcript": "I take Lamotrajeen one hundred milligrams twice a day for my seizure prevention. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "lamotrigine",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_lamotrigine_in_phone_8khz.wav",
+      "transcript": "I take Lamotrajeen one hundred milligrams twice a day for my seizure prevention. I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "lamotrigine",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_lamotrigine_in_noisy_room.wav",
+      "transcript": "I take Lamotrajeen one hundred milligrams twice a day for my seizure prevention. I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "carbamazepine",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_carbamazepine_us_clean.wav",
+      "transcript": "I take carbamazepine two hundred milligrams twice a day for my trigeminal nerve pain. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "carbamazepine",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_carbamazepine_us_phone_8khz.wav",
+      "transcript": "I take carbamazepine two hundred milligrams twice a day for my trigeminal nerve pain, I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "carbamazepine",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_carbamazepine_us_noisy_room.wav",
+      "transcript": "I take carbamazepine two hundred milligrams twice a day for my trigeminal nerve pain. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "carbamazepine",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_carbamazepine_in_clean.wav",
+      "transcript": "I take Kabamazapine two hundred milligrams twice a day for my trigeminal nerve pain. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "carbamazepine",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_carbamazepine_in_phone_8khz.wav",
+      "transcript": "I take Kabam as a pin two hundred milligrams twice a day for my trigeminal nerve pain. I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "carbamazepine",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_carbamazepine_in_noisy_room.wav",
+      "transcript": "I take Kabamazapine two hundred milligrams twice a day for my trigeminal nerve pain. I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Fosamax",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_fosamax_us_clean.wav",
+      "transcript": "I take Fosamax 70mg once a week for my osteoporosis bone strength. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "Fosamax",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_fosamax_us_phone_8khz.wav",
+      "transcript": "I take Phosamax 70mg once a week for my osteoporosis bone strength, I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Fosamax",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_fosamax_us_noisy_room.wav",
+      "transcript": "I take Fosamax 70 milligrams once a week for my osteoporosis bone strength. I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "Fosamax",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_fosamax_in_clean.wav",
+      "transcript": "I take Fosamax 70 mg once a week for my osteoporosis bone strength. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "Fosamax",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_fosamax_in_phone_8khz.wav",
+      "transcript": "I take Fosamax 70mg once a week for my osteoporosis bone strength. I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "Fosamax",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_fosamax_in_noisy_room.wav",
+      "transcript": "I take Fosamax 70mg once a week for my osteoporosis bone strength.I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "methotrexate",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_methotrexate_us_clean.wav",
+      "transcript": "I take methotrexate fifteen milligrams once a week for my rheumatoid arthritis. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "methotrexate",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_methotrexate_us_phone_8khz.wav",
+      "transcript": "I take Mettotrexate fifteen milligrams once a week for my rheumatoid arthritis. I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "methotrexate",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_methotrexate_us_noisy_room.wav",
+      "transcript": "I take methotrexate fifteen milligrams once a week for my rheumatoid arthritis.I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "methotrexate",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_methotrexate_in_clean.wav",
+      "transcript": "I take methotrexate fifteen milligrams once a week for my rheumatoid arthritis. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "methotrexate",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_methotrexate_in_phone_8khz.wav",
+      "transcript": "I take methotrexate fifteen milligrams once a week for my rheumatoid arthritis. I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "methotrexate",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_methotrexate_in_noisy_room.wav",
+      "transcript": "I take methotrexate fifteen milligrams once a week for my rheumatoid arthritis. I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "albuterol",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_albuterol_us_clean.wav",
+      "transcript": "I take albuterol two puffs as needed for my asthma wheezing. I missed my dose this morning. What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "albuterol",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_albuterol_us_phone_8khz.wav",
+      "transcript": "I take albuterol two puffs as needed for my asthma wheezing, I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "albuterol",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_albuterol_us_noisy_room.wav",
+      "transcript": "I take albuterol two puffs as needed for my asthma weeding. I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "albuterol",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_albuterol_in_clean.wav",
+      "transcript": "I take halbutarol two puffs as needed for my asthma-weasing. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "albuterol",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_albuterol_in_phone_8khz.wav",
+      "transcript": "I take Halbutarol II puffs as needed for my asthma-weezing. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "albuterol",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_albuterol_in_noisy_room.wav",
+      "transcript": "I take Halbutarol-2 puffs as needed for my asthma-veasing. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "rifampin",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_rifampin_us_clean.wav",
+      "transcript": "I take Rayfampin six hundred milligrams once a day for my latent tuberculosis treatment. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "rifampin",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_rifampin_us_phone_8khz.wav",
+      "transcript": "I take Rayfampin six hundred milligrams once a day for my latent tuberculosis treatment. I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "rifampin",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_rifampin_us_noisy_room.wav",
+      "transcript": "I take Rayfampin six hundred milligrams once a day for my latent tuberculosis treatment. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "rifampin",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_rifampin_in_clean.wav",
+      "transcript": "I take Raffampan six hundred milligrams once a day for my latent tuberculosis treatment. I missed my dose this morning. What should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "rifampin",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_rifampin_in_phone_8khz.wav",
+      "transcript": "I take Rafampan six hundred milligrams once a day for my latent tuberculosis treatment. I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "rifampin",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_rifampin_in_noisy_room.wav",
+      "transcript": "I take Rafampan six hundred milligrams once a day for my latent tuberculosis treatment.I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "duloxetine",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_duloxetine_us_clean.wav",
+      "transcript": "I take duloxatine 60mg once a day for my diabetic nerve pain. I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "duloxetine",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_duloxetine_us_phone_8khz.wav",
+      "transcript": "I take duloxatane sixty milligrams once a day for my diabetic nerve pain, I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "duloxetine",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_duloxetine_us_noisy_room.wav",
+      "transcript": "I take duloxetane sixty milligrams once a day for my diabetic nerve pain. I missed my dose this morning, what should I do?",
+      "exact_hit": false
+    },
+    {
+      "drug": "duloxetine",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_duloxetine_in_clean.wav",
+      "transcript": "I take duloxetine sixty milligrams once a day for my diabetic nerve pain. I missed my dose this morning.What should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "duloxetine",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_duloxetine_in_phone_8khz.wav",
+      "transcript": "I take duloxetine sixty milligrams once a day for my diabetic nerve pain. I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "duloxetine",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_duloxetine_in_noisy_room.wav",
+      "transcript": "I take duloxetine sixty milligrams once a day for my diabetic nerve pain. I missed my dose this morning, what should I do?",
+      "exact_hit": true
+    },
+    {
+      "drug": "Eliquis",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_eliquis_us_clean.wav",
+      "transcript": "My doctor put me on eliquis five milligrams twice a day for my atrial fibrillation, can I take it with food?",
+      "exact_hit": true
+    },
+    {
+      "drug": "Eliquis",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_eliquis_us_phone_8khz.wav",
+      "transcript": "My doctor put me on eliquid five milligrams twice a day for my atrial fibrillation, can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Eliquis",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_eliquis_us_noisy_room.wav",
+      "transcript": "My doctor put me on eliquus five milligrams twice a day for my atrial fibrillation, can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Eliquis",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_eliquis_in_clean.wav",
+      "transcript": "My doctor put me on eliquus five milligrams twice a day for my atrial fibrillation. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Eliquis",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_eliquis_in_phone_8khz.wav",
+      "transcript": "My doctor put me on eliquus five milligrams twice a day for my atrial fibrillation. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Eliquis",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_eliquis_in_noisy_room.wav",
+      "transcript": "My doctor put me on eliquus five milligrams twice a day for my atrial fibrillation. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Xarelto",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_xarelto_us_clean.wav",
+      "transcript": "My doctor put me on Zirelto twenty milligrams with dinner for my atrial fibrillation. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Xarelto",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_xarelto_us_phone_8khz.wav",
+      "transcript": "My doctor put me on Zirelto twenty milligrams with dinner for my atrial fibrillation, can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Xarelto",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_xarelto_us_noisy_room.wav",
+      "transcript": "My doctor put me on Zarelto twenty milligrams with dinner for my atrial fibrillation, can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Xarelto",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_xarelto_in_clean.wav",
+      "transcript": "My doctor put me on Zareto twenty milligrams with dinner for my atrial fibrillation. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Xarelto",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_xarelto_in_phone_8khz.wav",
+      "transcript": "My doctor put me on Zaratu twenty milligrams with dinner for my atrial fibrillation. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Xarelto",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_xarelto_in_noisy_room.wav",
+      "transcript": "My doctor put me on Zaratu twenty milligrams with dinner for my atrial fibrillation.Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Lisinopril",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_lisinopril_us_clean.wav",
+      "transcript": "My doctor put me on Lisinopril ten milligrams once a day for my high blood pressure, can I take it with food?",
+      "exact_hit": true
+    },
+    {
+      "drug": "Lisinopril",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_lisinopril_us_phone_8khz.wav",
+      "transcript": "My doctor put me on Lisinopril ten milligrams once a day for my high blood pressure, can I take it with food?",
+      "exact_hit": true
+    },
+    {
+      "drug": "Lisinopril",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_lisinopril_us_noisy_room.wav",
+      "transcript": "My doctor put me on Lisinopril ten milligrams once a day for my high blood pressure, can I take it with food?",
+      "exact_hit": true
+    },
+    {
+      "drug": "Lisinopril",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_lisinopril_in_clean.wav",
+      "transcript": "My doctor put me on Lacinopril ten milligrams once a day for my high blood pressure. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Lisinopril",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_lisinopril_in_phone_8khz.wav",
+      "transcript": "My doctor put me on Lassinapral ten milligrams once a day for my high blood pressure. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Lisinopril",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_lisinopril_in_noisy_room.wav",
+      "transcript": "My doctor put me on Lacinopril ten milligrams once a day for my high blood pressure.Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Metoprolol",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_metoprolol_us_clean.wav",
+      "transcript": "My doctor put me on metoprolol fifty milligrams once a day for my high blood pressure and fast heartbeat, can I take it with food?",
+      "exact_hit": true
+    },
+    {
+      "drug": "Metoprolol",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_metoprolol_us_phone_8khz.wav",
+      "transcript": "My doctor put me on metoprolol fifty milligrams once a day for my high blood pressure and fast heartbeat, can I take it with food?",
+      "exact_hit": true
+    },
+    {
+      "drug": "Metoprolol",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_metoprolol_us_noisy_room.wav",
+      "transcript": "My doctor put me on metoprolol fifty milligrams once a day for my high blood pressure and fast heartbeat, can I take it with food?",
+      "exact_hit": true
+    },
+    {
+      "drug": "Metoprolol",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_metoprolol_in_clean.wav",
+      "transcript": "My doctor put me on metaprolol fifty milligrams once a day for my high blood pressure and fast heartbeat. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Metoprolol",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_metoprolol_in_phone_8khz.wav",
+      "transcript": "My doctor put me on metaprolol fifty milligrams once a day for my high blood pressure and fast heartbeat. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Metoprolol",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_metoprolol_in_noisy_room.wav",
+      "transcript": "My doctor put me on metaprolol fifty milligrams once a day for my high blood pressure and fast heartbeat. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Jardiance",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_jardiance_us_clean.wav",
+      "transcript": "My doctor put me on Jardinance ten milligrams every morning for my type two diabetes, can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Jardiance",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_jardiance_us_phone_8khz.wav",
+      "transcript": "My doctor put me on Jadians ten milligrams every morning for my type two diabetes, can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Jardiance",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_jardiance_us_noisy_room.wav",
+      "transcript": "My doctor put me on Jardinth ten milligrams every morning for my type two diabetes, can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Jardiance",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_jardiance_in_clean.wav",
+      "transcript": "My doctor put me on Jadians ten milligrams every morning for my type two diabetes. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Jardiance",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_jardiance_in_phone_8khz.wav",
+      "transcript": "My doctor put me on Jadians ten milligrams every morning for my type two diabetes. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Jardiance",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_jardiance_in_noisy_room.wav",
+      "transcript": "My doctor put me on Jadians ten milligrams every morning for my type two diabetes. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Alendronate",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_alendronate_us_clean.wav",
+      "transcript": "My doctor put me on Elendronit 70mg once a week for my osteoporosis. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Alendronate",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_alendronate_us_phone_8khz.wav",
+      "transcript": "My doctor put me on Elendronit 70mg once a week for my osteoporosis, can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Alendronate",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_alendronate_us_noisy_room.wav",
+      "transcript": "My doctor put me on Elendronit 70mg once a week for my osteoporosis, can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Alendronate",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_alendronate_in_clean.wav",
+      "transcript": "My doctor put me on Alendronate 70 mg once a week for my osteoporosis. Can I take it with food?",
+      "exact_hit": true
+    },
+    {
+      "drug": "Alendronate",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_alendronate_in_phone_8khz.wav",
+      "transcript": "My doctor put me on Alendronate 70 mg once a week for my osteoporosis. Can I take it with food?",
+      "exact_hit": true
+    },
+    {
+      "drug": "Alendronate",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_alendronate_in_noisy_room.wav",
+      "transcript": "My doctor put me on Alendronate seventy milligrams once a week for my osteoporosis. Can I take it with food?",
+      "exact_hit": true
+    },
+    {
+      "drug": "Gabapentin",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_gabapentin_us_clean.wav",
+      "transcript": "My doctor put me on Gabapentin three hundred milligrams three times a day for my nerve pain, can I take it with food?",
+      "exact_hit": true
+    },
+    {
+      "drug": "Gabapentin",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_gabapentin_us_phone_8khz.wav",
+      "transcript": "My doctor put me on Gabapentin three hundred milligrams three times a day for my nerve pain, can I take it with food?",
+      "exact_hit": true
+    },
+    {
+      "drug": "Gabapentin",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_gabapentin_us_noisy_room.wav",
+      "transcript": "My doctor put me on Gabapentin three hundred milligrams three times a day for my nerve pain, can I take it with food?",
+      "exact_hit": true
+    },
+    {
+      "drug": "Gabapentin",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_gabapentin_in_clean.wav",
+      "transcript": "My doctor put me on Gabapenton three hundred milligrams three times a day for my nerve pain. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Gabapentin",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_gabapentin_in_phone_8khz.wav",
+      "transcript": "My doctor put me on Gabapenton three hundred milligrams three times a day for my nerve pain. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Gabapentin",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_gabapentin_in_noisy_room.wav",
+      "transcript": "My doctor put me on Gabapenton three hundred milligrams three times a day for my nerve pain. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Clopidogrel",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_clopidogrel_us_clean.wav",
+      "transcript": "My doctor put me on clopidogrel 75 milligrams once a day for my heart stent protection.Can I take it with food?",
+      "exact_hit": true
+    },
+    {
+      "drug": "Clopidogrel",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_clopidogrel_us_phone_8khz.wav",
+      "transcript": "My doctor put me on clopidogrel 75 milligrams once a day for my heart stent protection, can I take it with food?",
+      "exact_hit": true
+    },
+    {
+      "drug": "Clopidogrel",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_clopidogrel_us_noisy_room.wav",
+      "transcript": "My doctor put me on Klopodogrel seventy five milligrams once a day for my heart stent protection, can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Clopidogrel",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_clopidogrel_in_clean.wav",
+      "transcript": "My doctor put me on Klopidagrel 75mg once a day for my heart's tent protection. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Clopidogrel",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_clopidogrel_in_phone_8khz.wav",
+      "transcript": "My doctor put me on Klopidagrel 75mg once a day for my heart's tent protection. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Clopidogrel",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_clopidogrel_in_noisy_room.wav",
+      "transcript": "My doctor put me on Klopidagrel 75mg once a day for my heart stent protection.Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Carvedilol",
+      "accent": "us",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_carvedilol_us_clean.wav",
+      "transcript": "My doctor put me on Carvedolol twelve point five milligrams twice a day for my heart failure, can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Carvedilol",
+      "accent": "us",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_carvedilol_us_phone_8khz.wav",
+      "transcript": "My doctor put me on Carvedilol, twelve point five milligrams twice a day for my heart failure, can I take it with food?",
+      "exact_hit": true
+    },
+    {
+      "drug": "Carvedilol",
+      "accent": "us",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_carvedilol_us_noisy_room.wav",
+      "transcript": "My doctor put me on Carvedilol, twelve point five milligrams twice a day for my heart failure, can I take it with food?",
+      "exact_hit": true
+    },
+    {
+      "drug": "Carvedilol",
+      "accent": "in",
+      "condition": "clean",
+      "wav": "/content/whisper_train_audio/ev_carvedilol_in_clean.wav",
+      "transcript": "My doctor put me on Kavedilol 12.5 mg twice a day for my heart failure. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Carvedilol",
+      "accent": "in",
+      "condition": "phone_8khz",
+      "wav": "/content/whisper_train_audio/ev_carvedilol_in_phone_8khz.wav",
+      "transcript": "My doctor put me on Kavedilol 12.5 mg twice a day for my heart failure. Can I take it with food?",
+      "exact_hit": false
+    },
+    {
+      "drug": "Carvedilol",
+      "accent": "in",
+      "condition": "noisy_room",
+      "wav": "/content/whisper_train_audio/ev_carvedilol_in_noisy_room.wav",
+      "transcript": "My doctor put me on Kavedilol twelve point five milligrams twice a day for my heart failure. Can I take it with food?",
+      "exact_hit": false
+    }
+  ]
+}

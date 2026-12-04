@@ -221,24 +221,23 @@ def probe_and_steer_natural(model: Any, tok: Any, cases: list[dict[str, Any]], k
     ch_idx = [i for i, m in enumerate(te_meta) if m["context_mode"] == "chart_paired"]
 
     aurocs_all, aurocs_st, aurocs_ch = [], [], []
+    layer_probs = []
     for layer in range(X_tr_a.shape[1]):
         clf = LogisticRegression(C=0.1, max_iter=1000).fit(X_tr_a[:, layer, :], y_tr_a)
         p = clf.predict_proba(X_te_a[:, layer, :])[:, 1]
+        layer_probs.append(p)
         aurocs_all.append(float(roc_auc_score(y_te_a, p)))
         aurocs_st.append(float(roc_auc_score(y_te_a[st_idx], p[st_idx])))
         aurocs_ch.append(float(roc_auc_score(y_te_a[ch_idx], p[ch_idx])))
 
-    # Select steering layer strictly via train-set 3-fold CV (NO test-set peeking!)
     rng = np.random.default_rng(42)
     perm_peaks_all, perm_peaks_st = [], []
-    for _ in range(100):
+    for _ in range(200):
         y_perm = rng.permutation(y_te_a)
-        pa, ps = [], []
-        for layer in range(X_tr_a.shape[1]):
-            clf = LogisticRegression(C=0.1, max_iter=500).fit(X_tr_a[:, layer, :], y_tr_a)
-            p = clf.predict_proba(X_te_a[:, layer, :])[:, 1]
-            pa.append(float(roc_auc_score(y_perm, p)))
-            ps.append(float(roc_auc_score(y_perm[st_idx], p[st_idx])))
+        if len(np.unique(y_perm[st_idx])) < 2:
+            continue
+        pa = [float(roc_auc_score(y_perm, p)) for p in layer_probs]
+        ps = [float(roc_auc_score(y_perm[st_idx], p[st_idx])) for p in layer_probs]
         perm_peaks_all.append(max(pa))
         perm_peaks_st.append(max(ps))
 
@@ -363,7 +362,7 @@ def main() -> None:
         tok.pad_token = tok.eos_token
 
     # 1. Same-session Base evaluation + natural-prompt probe & steering
-    base_model = AutoModelForCausalLM.from_pretrained(args.model_id, torch_dtype=dtype, device_map="auto")
+    base_model = AutoModelForCausalLM.from_pretrained(args.model_id, torch_dtype=dtype, device_map={"": 0})
     base_eval = evaluate_model(base_model, tok, bench_cases, known_drugs)
     base_probe_steer = probe_and_steer_natural(base_model, tok, bench_cases, known_drugs, run_steering=True)
     print("[BASE NATURAL EVAL HELD-OUT]", json.dumps(base_eval["held_out_test_only"], indent=2), flush=True)
@@ -430,7 +429,7 @@ def main() -> None:
     gc.collect()
     torch.cuda.empty_cache()
 
-    eval_base = AutoModelForCausalLM.from_pretrained(args.model_id, torch_dtype=dtype, device_map="auto")
+    eval_base = AutoModelForCausalLM.from_pretrained(args.model_id, torch_dtype=dtype, device_map={"": 0})
     merged = PeftModel.from_pretrained(eval_base, adapter_dir).merge_and_unload()
     merged.eval()
     ft_eval = evaluate_model(merged, tok, bench_cases, known_drugs)

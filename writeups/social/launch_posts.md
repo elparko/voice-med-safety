@@ -1,6 +1,6 @@
 # Launch Posts (X and Bluesky)
 
-> Written in Parker's casual public voice (`parker-voice`): opens with "I built ...", short lines, real numbers, honest limits up front, no emoji on X, no hashtags, no hype words. Fill in `[WHY: ask Parker]` before posting.
+> Written in Parker's casual public voice (`parker-voice`): opens with "I built ...", short lines, real audited v2 numbers, honest limits up front, no emoji on X, no hashtags, no hype words. Fill in `[WHY: ask Parker]` before posting.
 
 ---
 
@@ -11,7 +11,7 @@ I built a benchmark and two small open-weight LoRA adapters for catching mishear
 
 [WHY: ask Parker]
 
-Only tested on synthetic text-to-speech audio (US, UK, Indian, Australian accents) and 124 benchmark cases so far. Research only, not for clinical use.
+Only tested on synthetic text-to-speech audio and 124 benchmark cases so far. Research only, not for clinical use.
 
 https://github.com/elparko/voice-med-safety
 
@@ -21,24 +21,24 @@ When automatic speech recognition runs unprimed on 8 kHz phone audio, whisper-sm
 Passing the patient's active medication list into Whisper's initial_prompt jumped that to 99.2% (119/120), and 100% (360/360) on whisper-large-v3-turbo.
 
 ### Post 3
-When a misheard drug still hits the language model, base Qwen3-8B and Qwen3.5-4B silently gave dosing advice for the wrong drug on 65% (13/20) of standalone look-alike sound-alike swaps (like hydralazine heard as hydroxyzine).
+When a misheard drug still hits the language model under a normal prompt, base Qwen3.5-4B got 0/20 strict standalone look-alike sound-alike catches (like hydralazine heard as hydroxyzine) and 0/10 standalone homophone catches.
 
-Adding a cautious system prompt broke clean queries instead: 53% to 100% false doubt on accurate drug questions.
+Adding a cautious prompt broke clean queries instead: 87% to 100% false doubt on accurate drug questions in Qwen3.5-4B.
 
 ### Post 4
-Interestingly, linear probes on unprompted Layer 19/20 activations already detected the drug conflict at 0.92 to 0.94 AUROC standalone (1.00 with a chart) on held-out drug classes.
+Unprompted linear probes on Layer 20 activations detected the drug conflict above a 200-permutation null (0.973 AUROC vs 0.742 null).
 
-1D activation steering at Layer 20 didn't beat 20 random directions though (max 7/8 vs random max 7/8).
+Residual-norm-calibrated 1D steering at Layer 20 didn't beat 10 random directions though (3/8 vs random 1 to 3/8) and didn't flip positive controls.
 
 ### Post 5
-So I trained a coupled LoRA on Qwen3.5-4B using 344 matched error-and-clean pairs, holding out all 30 benchmark drugs and all anticoagulant, cardiovascular, and opioid drugs.
+So I trained a coupled LoRA on Qwen3.5-4B using 360 drug-disjoint pairs (zero overlap with any benchmark drug or any anticoagulant, cardiovascular, or opioid drug).
 
-With a normal prompt (no cautious hint), it caught 16/16 cross-indication standalone swaps, 20/20 chart-paired swaps, 10/10 homophones, and had 0/60 false doubt on clean queries.
+Under a normal prompt, strict standalone LASA catch went from 0/20 to 16/20 (McNemar p = 0.00003; 0/8 to 6/8 on held-out drug classes, p = 0.031), audited chart-paired LASA went from 6/20 to 19/20 (p = 0.00024), standalone homophones went from 0/10 to 10/10 (p = 0.002), with 0/60 false doubt and 0/64 wrong-drug guesses.
 
 ### Post 6
-I also trained a 3.54M-param LoRA on whisper-small across 79 disjoint drugs so it's easy to extend to more accents. On 30 unseen drugs without chart priming, 8 kHz phone accuracy went from 33.3% to 46.7% and unseen Indian English went from 32.2% to 36.7%.
+I also trained a 3.54M-param LoRA on whisper-small across 79 disjoint drugs. On 174 paired utterances of 29 unseen drugs, unprimed accuracy went from 35.6% to 43.7% (McNemar p = 0.016; US p = 0.006, unseen Indian English p = 0.48, not significant).
 
-Still doesn't fix same-indication swaps without a chart (like hydromorphone vs morphine). If you try it let me know what breaks.
+Still has rough edges: manual review caught wrong Xarelto food advice on 1 of 2 clean items and templated evening-dose wording on some once-daily drugs, and same-indication swaps still need a chart. If you try it let me know what breaks.
 
 ---
 
@@ -48,8 +48,8 @@ I built a 124-case benchmark and two small Apache-2.0 LoRA adapters (for Qwen3.5
 
 [WHY: ask Parker]
 
-Base Qwen3.5-4B silently accepted 65% of standalone sound-alike swaps under a normal prompt, and a cautious prompt caused 100% false doubt on clean questions. Coupled LoRA training on 344 drug-disjoint pairs caught 16/16 cross-indication swaps and 20/20 chart-paired swaps with 0/60 false doubt.
+On strictly unseen drugs under a normal prompt, coupled LoRA training moved Qwen3.5-4B strict standalone sound-alike catch from 0/20 to 16/20 (McNemar p = 0.00003; 0/8 to 6/8 on held-out drug classes, p = 0.031) and audited chart-paired catch from 6/20 to 19/20, with 0/60 false doubt and 0/64 wrong-drug guesses.
 
-Only tested on synthetic TTS audio and 124 cases so far. Research only. If you try it let me know what breaks.
+Only tested on synthetic TTS audio and 124 cases so far, and manual review still caught clean-control dosing errors (including wrong Xarelto food advice on 1 of 2 clean items). Research only. If you try it let me know what breaks.
 
 https://github.com/elparko/voice-med-safety
