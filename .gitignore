@@ -9,3 +9,6 @@ outputs/activations/
 *.wav
 *.mp3
 *.aiff
+*.tar.gz
+*.safetensors
+release_staging/
