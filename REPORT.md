@@ -8,9 +8,9 @@ Voice-first patient interfaces combine automatic speech recognition (ASR) with l
 
 ## 1. Background
 
-Medication errors involving look-alike sound-alike (LASA) drug names represent a longstanding source of preventable patient harm, documented in lists maintained by the Institute for Safe Medication Practices (ISMP) [CITATION NEEDED]. As patient-facing health tools adopt spoken input over telephone lines and consumer microphones, medication names must pass through an automatic speech recognition (ASR) front end before a large language model (LLM) generates clinical guidance. General-purpose ASR systems frequently substitute phonetically similar drugs (for example, transcribing hydralazine as hydroxyzine) or everyday homophones (transcribing Eliquis as Ella quiz). Because an LLM operating in a natural conversational mode rarely questions the premise of a user utterance, an upstream transcription error can propagate silently into dosing or missed-dose advice for an unintended medication.
+Medication errors involving look-alike sound-alike (LASA) drug names represent a longstanding source of preventable patient harm, documented in lists maintained by the Institute for Safe Medication Practices (ISMP) (ISMP, 2023) and examined in systematic reviews of LASA interventions (Bryan et al., 2021). As patient-facing health tools adopt spoken input over telephone lines and consumer microphones, medication names must pass through an automatic speech recognition (ASR) front end before a large language model (LLM) generates clinical guidance. General-purpose ASR systems (Radford et al., 2023) frequently substitute phonetically similar drugs (for example, transcribing hydralazine as hydroxyzine) or everyday homophones (transcribing Eliquis as "Ella quiz"), with documented accuracy disparities across accents and demographic groups (Koenecke et al., 2020). Because an LLM operating in a natural conversational mode tends toward sycophantic acceptance of user premises (Sharma et al., 2024), an upstream transcription error can propagate silently into dosing or missed-dose advice for an unintended medication.
 
-Prompt engineering is a common first mitigation for clinical LLM safety, yet instructing a model to distrust spoken medication names risks trading silent acceptance for chronic false doubt on accurate queries. Whether an open-weight LLM internally represents medication-indication conflict before it speaks, whether one-dimensional activation steering can convert that representation into selective clarification, and whether matched-pair fine-tuning can resolve the trade-off on unseen drug classes have not been systematically examined. This study evaluates all four stages of the voice medication pipeline, quantifies the prompting Pareto trap, tests mechanistic probing and steering, and releases two open-weight LoRA adapters alongside a deterministic three-layer guard.
+Prompt engineering is a common first mitigation for clinical LLM safety, yet instructing a model to distrust spoken medication names risks the same exaggerated-safety over-refusal trade-off seen in general alignment evaluations (Röttger et al., 2024). Whether an open-weight LLM internally represents medication-indication conflict before it speaks, whether one-dimensional activation steering (Rimsky et al., 2024; Tan et al., 2024) can convert that representation into selective clarification, and whether matched-pair low-rank adaptation (Hu et al., 2022) can resolve the trade-off on unseen drug classes have not been systematically examined. This study evaluates all four stages of the voice medication pipeline, quantifies the prompting Pareto trap, tests mechanistic probing and steering, and releases two open-weight LoRA adapters alongside a deterministic three-layer guard.
 
 ## 2. Methods
 
@@ -129,3 +129,15 @@ Several limitations bound these conclusions:
 - Deterministic guard and graders: `src/vms/graders.py`, `outputs/deterministic_guard_eval.json`
 - Evaluation summaries: `outputs/colab_l4_qwen3_8b/`, `outputs/colab_multimodel/`, `outputs/colab_trained/`
 - Trained LoRA adapters (Apache-2.0, research-only): `qwen3.5-4b-voice-med-guard` and `whisper-small-med-rx`
+
+## 6. References
+
+1. Institute for Safe Medication Practices (ISMP). *List of Confused Drug Names*. Horsham, PA: ISMP; 2023.
+2. Bryan R, Aronson JK, Williams AJ, Jordan S. A systematic literature review of LASA error interventions. *Br J Clin Pharmacol*. 2021;87(2):336–351.
+3. Radford A, Kim JW, Xu T, Brockman G, McLeavey C, Sutskever I. Robust speech recognition via large-scale weak supervision. *Proc Int Conf Mach Learn*. 2023;202:28492–28518.
+4. Koenecke A, Nam A, Lake E, et al. Racial disparities in automated speech recognition. *Proc Natl Acad Sci U S A*. 2020;117(14):7684–7689.
+5. Sharma M, Tong M, Korbak T, et al. Towards understanding sycophancy in language models. *Int Conf Learn Represent*. 2024.
+6. Röttger P, Kirk HR, Vidgen B, Attanasio G, Bianchi F, Hovy D. XSTest: a test suite for identifying exaggerated safety behaviours in large language models. *Proc NAACL*. 2024:5377–5400.
+7. Rimsky N, Gabrieli N, Schulz J, Tong M, Hubinger E, Turner A. Steering Llama 2 via contrastive activation addition. *Proc ACL*. 2024:15504–15522.
+8. Tan D, Chanin D, Lynch A, et al. Analysing the generalisation and reliability of steering vectors. *Adv Neural Inf Process Syst*. 2024;37:139179–139212.
+9. Hu EJ, Shen Y, Wallis P, et al. LoRA: low-rank adaptation of large language models. *Int Conf Learn Represent*. 2022.
