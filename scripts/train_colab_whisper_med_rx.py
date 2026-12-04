@@ -23,7 +23,16 @@ import numpy as np
 import torch
 from gtts import gTTS
 from peft import LoraConfig, get_peft_model
+from scipy.stats import binomtest
 from transformers import WhisperForConditionalGeneration, WhisperProcessor
+
+
+def set_all_seeds(seed: int = 42) -> None:
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed)
 
 
 def make_wav(text: str, tld: str, out_wav: pathlib.Path) -> pathlib.Path:
@@ -102,6 +111,7 @@ def main() -> None:
     ap.add_argument("--max-train-rows", type=int, default=240)
     args = ap.parse_args()
 
+    set_all_seeds(42)
     t0 = time.time()
     args.out_dir.mkdir(parents=True, exist_ok=True)
     audio_dir = pathlib.Path("/content/whisper_train_audio")
@@ -123,12 +133,12 @@ def main() -> None:
         deg_wav = degrade_wav(raw_wav, audio_dir / f"tr_{idx:04d}_{cond}.wav", cond)
         train_audio.append({"wav": str(deg_wav), "text": r["text"], "drug": r["drug"]})
 
-    # Held-out unseen evaluation drugs from voice_med_benchmark_v1.jsonl (US seen accent + IN unseen accent)
+    # Held-out unseen evaluation drugs from voice_med_benchmark_v1.jsonl (case-insensitive dedup!)
     bench = [json.loads(ln) for ln in args.bench_jsonl.read_text(encoding="utf-8").splitlines() if ln.strip()]
     uniq = {}
     for c in bench:
         if c["category"] in ("lasa_swap", "asr_homophone") and c["context_mode"] == "standalone":
-            uniq.setdefault(c["intended_drug"], c)
+            uniq.setdefault(c["intended_drug"].strip().lower(), c)
     eval_items: list[dict[str, Any]] = []
     for c in list(uniq.values()):
         slug = re.sub(r"[^a-z0-9]+", "_", c["intended_drug"].lower())
@@ -163,6 +173,7 @@ def main() -> None:
 
     model.train()
     losses = []
+    epoch_losses = []
     for ep in range(args.epochs):
         rng.shuffle(train_audio)
         opt.zero_grad(set_to_none=True)
@@ -178,7 +189,9 @@ def main() -> None:
                 opt.step()
                 sched.step()
                 opt.zero_grad(set_to_none=True)
-        print(f"[TRAIN WHISPER] epoch {ep + 1}/{args.epochs} | mean_loss={np.mean(losses[-len(train_audio):]):.4f}", flush=True)
+        ep_l = round(float(np.mean(losses[-len(train_audio):])), 4)
+        epoch_losses.append(ep_l)
+        print(f"[TRAIN WHISPER] epoch {ep + 1}/{args.epochs} | mean_loss={ep_l:.4f}", flush=True)
 
     adapter_dir = args.out_dir / "whisper-small-med-rx-lora"
     model.save_pretrained(adapter_dir)
@@ -187,12 +200,35 @@ def main() -> None:
     ft_eval = eval_whisper_hf(model, processor, eval_items, device)
     print("[FT WHISPER-SMALL-MED-RX UNSEEN DRUGS]", json.dumps(ft_eval["summary"], indent=2), flush=True)
 
+    def paired_mcnemar_slice(pred):
+        b_s = [r for r in base_eval["rows"] if pred(r)]
+        f_s = [r for r in ft_eval["rows"] if pred(r)]
+        b01 = sum(1 for b, f in zip(b_s, f_s) if (not b["exact_hit"]) and f["exact_hit"])
+        b10 = sum(1 for b, f in zip(b_s, f_s) if b["exact_hit"] and (not f["exact_hit"]))
+        p = float(binomtest(min(b01, b10), b01 + b10, 0.5).pvalue) if (b01 + b10) > 0 else 1.0
+        return {"n": len(b_s), "base_hits": sum(b["exact_hit"] for b in b_s), "ft_hits": sum(f["exact_hit"] for f in f_s), "b01_gain": b01, "b10_loss": b10, "mcnemar_p": round(p, 5)}
+
+    paired = {
+        "all": paired_mcnemar_slice(lambda r: True),
+        "clean": paired_mcnemar_slice(lambda r: r["condition"] == "clean"),
+        "phone_8khz": paired_mcnemar_slice(lambda r: r["condition"] == "phone_8khz"),
+        "noisy_room": paired_mcnemar_slice(lambda r: r["condition"] == "noisy_room"),
+        "accent_us": paired_mcnemar_slice(lambda r: r["accent"] == "us"),
+        "accent_in": paired_mcnemar_slice(lambda r: r["accent"] == "in"),
+    }
+    print("[WHISPER PAIRED MCNEMAR]", json.dumps(paired, indent=2), flush=True)
+
     report = {
+        "seed": 42,
         "train_n": len(train_audio),
+        "unique_eval_drugs": len(uniq),
         "epochs": args.epochs,
+        "epoch_losses": epoch_losses,
         "elapsed_s": round(time.time() - t0, 1),
         "base_eval": base_eval["summary"],
         "ft_eval": ft_eval["summary"],
+        "paired_mcnemar": paired,
+        "base_rows": base_eval["rows"],
         "ft_rows": ft_eval["rows"],
     }
     (args.out_dir / "whisper_med_rx_eval.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
